@@ -1,0 +1,58 @@
+# Moves a new "AI Daily Signal" edition onto main, whichever branch the daily run pushed to.
+# Scheduled runs sometimes push to main and sometimes to a claude/* session branch;
+# this makes main always end up with the latest edition.
+name: Promote edition to main
+
+on:
+  push:
+    branches:
+      - 'claude/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promote-edition
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    # Only edition commits, e.g. "AI Daily Signal: edition 156 (2026-12-03)"
+    if: startsWith(github.event.head_commit.message, 'AI Daily Signal:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+
+      - name: Fast-forward or merge into main
+        env:
+          SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+
+          if git merge-base --is-ancestor "$SHA" origin/main; then
+            echo "main already contains $SHA; nothing to do."
+            exit 0
+          fi
+
+          if git merge-base --is-ancestor origin/main "$SHA"; then
+            echo "Fast-forwarding main to $SHA ($BRANCH)."
+            git push origin "$SHA:refs/heads/main"
+            exit 0
+          fi
+
+          echo "main and $BRANCH have diverged; trying a merge."
+          git checkout -B promote origin/main
+          if git merge --no-edit -m "Merge $BRANCH into main (edition promotion)" "$SHA"; then
+            git push origin HEAD:refs/heads/main
+          else
+            git merge --abort || true
+            echo "::error::Merge conflict between main and $BRANCH. Merge it by hand."
+            exit 1
+          fi
