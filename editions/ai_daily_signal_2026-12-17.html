@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily Signal — Edition 170 — 17 December 2026</title>
+<meta name="description" content="Google ships Gemini Titanium, a vetted-only cyber model that found 100+ zero-days in 48 hours; four US states sue nine AI labs over high-risk models; Google pays a record $1bn to the FTC; Physical Intelligence and Databricks raise big; TSMC confirms a Texas 2nm fab.">
+<meta name="author" content="Arnav Agrawal">
+<!-- share tags: og:url and og:image must be absolute; SITE_URL lives in scripts/site_config.json -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Daily Signal">
+<meta property="og:title" content="Google&#x27;s new Titanium cyber model found over 100 zero-days in 48 hours of testing">
+<meta property="og:description" content="AI Daily Signal, edition 170 (17 Dec 2026): 36 new stories, 3 developing.">
+<meta property="og:url" content="https://arnavhp18.github.io/ai-daily-signal/editions/ai_daily_signal_2026-12-17.html">
+<meta property="og:image" content="https://arnavhp18.github.io/ai-daily-signal/editions/cards/2026-12-17.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google&#x27;s new Titanium cyber model found over 100 zero-days in 48 hours of testing">
+<meta name="twitter:description" content="AI Daily Signal, edition 170 (17 Dec 2026): 36 new stories, 3 developing.">
+<meta name="twitter:image" content="https://arnavhp18.github.io/ai-daily-signal/editions/cards/2026-12-17.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16140f; --paper:#f5f1e8; --paper2:#ece6d8; --rule:#c9c0ac; --muted:#6b6353;
+    --crit:#b3261e; --note:#8a6d00; --mon:#3d5a4c; --accent:#1f3a93;
+    --up:#2e7d4f; --up-bg:#e3f1e8; --down:#b3261e; --down-bg:#f6e2df;
+    /* trust markers: one colour each, used everywhere */
+    --t-official:#2e7d4f; --t-multi:#1f3a93; --t-single:#a86b00; --t-rumor:#b3261e;
+    --chip:#e3dccb; --mono:'IBM Plex Mono',monospace; --serif:'Fraunces',serif; --sans:'Inter',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+  a:hover{border-bottom-style:solid}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* mono = short labels only */
+  .label,.sec-head,.chip,.badge,.tab,.impact,.cat{font-family:var(--mono)}
+
+  /* ticker: plain dark bar, confirmed items only */
+  .ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;font-size:13px;padding:8px 0}
+  .ticker-inner{display:inline-block;animation:tick 300s linear infinite;padding-left:100%}
+  .ticker:hover .ticker-inner,.ticker.paused .ticker-inner{animation-play-state:paused}
+  @keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+  .ticker b{color:#ffd166;font-family:var(--mono);font-size:12px;letter-spacing:1px}
+
+  /* degraded banner (rendered from state.degraded) */
+  .degraded{display:none;background:#fff1c7;border-bottom:2px solid #d99a00;color:#5a4300;font-size:14px;padding:10px 0}
+  .degraded.on{display:block}
+  .degraded strong{font-family:var(--mono);font-size:12px;letter-spacing:1px;margin-right:6px}
+
+  /* masthead: name, edition, date, byline */
+  .masthead{border-bottom:4px double var(--ink);padding:22px 0 14px;text-align:center}
+  .brand{display:inline-flex;align-items:center;gap:12px;border:none;color:var(--ink)}
+  .brand img{width:44px;height:44px}
+  .masthead h1{font-family:var(--serif);font-weight:800;font-size:clamp(32px,5.5vw,56px);letter-spacing:-1px;text-transform:uppercase;line-height:1}
+  .masthead .when{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:10px}
+  .masthead .byline{font-size:13px;color:var(--muted);margin-top:4px}
+
+  /* status line above the headline */
+  .status{font-family:var(--mono);font-size:12px;letter-spacing:.5px;color:var(--muted);padding:16px 0 0}
+  .status b{color:var(--ink)}
+  .status .etype{display:inline-block;background:var(--ink);color:var(--paper);padding:2px 8px;margin-right:8px;letter-spacing:1px;text-transform:uppercase}
+  .status .etype.catchup{background:#d99a00;color:var(--ink)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:2.1fr 1fr;gap:30px;padding:12px 0 26px}
+  .hero h2{font-family:var(--serif);font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.1;margin:6px 0 10px}
+  .hero .subhead{font-size:19px;line-height:1.45;color:#3a352a;margin-bottom:14px}
+  .hero .dek{font-size:16px;line-height:1.6;color:#3a352a;margin-bottom:12px}
+  .sowhat{font-style:italic;color:#4a4436;border-left:3px solid var(--rule);padding-left:12px;margin:12px 0}
+  .hero .sowhat{border-left-color:var(--crit)}
+  .facts{background:var(--paper2);border:1px solid var(--rule);padding:18px;align-self:start}
+  .facts h3{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+  .facts dl{font-size:14px}
+  .facts dt{font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:9px}
+  .brief-toggle{margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:1px;background:var(--ink);color:var(--paper);border:none;padding:9px 16px;cursor:pointer}
+  .full-brief{display:none;margin-top:14px;padding:18px;background:var(--paper2);border:1px solid var(--rule);font-size:15px;line-height:1.6}
+  .full-brief.open{display:block}
+  .full-brief p{margin-bottom:10px}
+
+  /* trust markers */
+  .trust{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600;padding:2px 9px;border:1.5px solid currentColor;border-radius:999px;margin:0 6px 6px 0;background:#fff}
+  .trust::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .trust.official{color:var(--t-official)} .trust.multi{color:var(--t-multi)}
+  .trust.single{color:var(--t-single)} .trust.rumor{color:var(--t-rumor);border-style:dashed}
+  .chip{display:inline-block;font-size:11px;background:var(--chip);border:1px solid var(--rule);padding:2px 8px;margin:0 6px 6px 0;color:#4a4436}
+  .badge{display:inline-block;font-size:10px;letter-spacing:1px;padding:2px 7px;margin-right:6px;vertical-align:middle}
+  .b-new{background:var(--ink);color:#fff}
+  .b-esc{background:#7a1f12;color:#fff} .b-deesc{background:var(--mon);color:#fff}
+  .b-24h{background:#ffd166;color:var(--ink);font-weight:600}
+  .tier{font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:2px 7px;color:#fff;margin-right:6px}
+  .tier.critical{background:var(--crit)} .tier.notable{background:var(--note)} .tier.monitor{background:var(--mon)}
+
+  /* sources, ranked by type */
+  .src{font-size:13px;line-height:1.8;margin-top:6px}
+  .src .st{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted);margin-right:4px}
+  .src .grp{margin-right:12px;display:inline}
+
+  /* section heads */
+  .sec-head{font-size:13px;letter-spacing:3px;text-transform:uppercase;border-bottom:3px solid var(--ink);padding:24px 0 8px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .sec-head small{font-size:10px;color:var(--muted);letter-spacing:1px}
+
+  /* 30-second read */
+  .triptych{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:#fffdf7}
+  .trip{padding:16px 18px;border-right:1px solid var(--rule)}
+  .trip:last-child{border-right:none}
+  .trip .num{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--crit);line-height:1}
+  .trip h4{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.25;margin:6px 0}
+  .trip p{font-size:14px;color:#4a4436}
+  .trip a.jump{font-family:var(--mono);font-size:11px}
+
+  /* deadline timeline */
+  .timeline{display:flex;gap:0;overflow-x:auto;border-top:2px solid var(--ink);padding-top:0;scrollbar-width:thin}
+  .tl-item{flex:1 0 170px;padding:12px 14px 6px;border-right:1px dashed var(--rule);position:relative}
+  .tl-item::before{content:"";position:absolute;top:-7px;left:14px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+  .tl-item.sev-high::before{background:var(--crit);border-color:var(--crit)}
+  .tl-item.sev-medium::before{background:#d99a00;border-color:#d99a00}
+  .tl-item .when{font-family:var(--mono);font-size:12px;font-weight:600;margin-top:6px}
+  .tl-item .left{font-family:var(--mono);font-size:11px;color:var(--crit)}
+  .tl-item .l{font-size:13px;margin-top:4px;line-height:1.4}
+
+  /* feed */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{font-size:11px;letter-spacing:1px;border:1px solid var(--ink);background:none;padding:6px 12px;cursor:pointer;color:var(--ink)}
+  .tab.active{background:var(--ink);color:var(--paper)}
+  .lead-ref{font-size:14px;color:var(--muted);border:1px dashed var(--rule);padding:10px 14px;margin-bottom:14px}
+  .big{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .card{border:1px solid var(--rule);background:#fffdf7;padding:18px;display:flex;flex-direction:column;position:relative}
+  .card.critical{border-top:5px solid var(--crit)} .card.notable{border-top:5px solid var(--note)} .card.monitor{border-top:5px solid var(--mon)}
+  .card.rumor{border:2px dashed #b9ae96;background:#f3efe4;opacity:.85}
+  .card.rumor h4{color:#5a5240}
+  .card .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .rank{font-family:var(--serif);font-weight:800;font-size:22px;color:#9a917c;margin-right:6px}
+  .cat{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+  .card h4{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.2;margin:8px 0 6px}
+  .card .sub{font-size:15px;color:#3a352a;margin-bottom:8px}
+  .card .body{font-size:15px;color:#3f3a2e;flex:1}
+  .impact{font-size:11px;color:var(--muted)}
+  .impact b{font-size:14px;color:var(--ink)}
+  .share{font-family:var(--mono);font-size:11px;background:none;border:1px solid var(--rule);padding:3px 9px;cursor:pointer;color:var(--ink)}
+  .share:hover{border-color:var(--ink)}
+  .storyline{font-size:12px;color:var(--muted);margin-top:4px}
+  /* compact list for the rest */
+  .compact{border-top:1px solid var(--rule)}
+  .row{border-bottom:1px solid var(--rule);background:#fffdf7}
+  .row.rumor{border:2px dashed #b9ae96;background:#f3efe4;opacity:.85}
+  .row > summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:baseline}
+  .row > summary::-webkit-details-marker{display:none}
+  .row .rank{font-family:var(--serif);font-weight:800;font-size:20px;color:#9a917c}
+  .row h4{font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.25;display:inline}
+  .row .meta{margin-top:6px}
+  .row .more{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+  .row[open] .more::after{content:"▴ less"} .row:not([open]) .more::after{content:"▾ more"}
+  .row .detail{padding:0 14px 14px 68px;font-size:15px}
+  /* "what changed" line on Developing cards */
+  .delta-line{font-size:14px;background:#eef3ea;border-left:3px solid var(--mon);padding:8px 12px;margin:8px 0;line-height:1.5}
+  .delta-line .dl-tag{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:1px;color:var(--mon);margin-right:6px}
+
+  /* footer */
+  footer{margin-top:36px;border-top:4px double var(--ink);padding:20px 0 40px;font-size:14px;color:#4a4436}
+  footer p{margin-bottom:8px}
+  footer .corr{font-size:13px;color:var(--muted)}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;padding:8px 14px;display:none}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr}
+    .triptych{grid-template-columns:1fr}
+    .trip{border-right:none;border-bottom:1px solid var(--rule)}
+    .big{grid-template-columns:1fr}
+    .row .detail{padding-left:14px}
+    .row > summary{grid-template-columns:34px 1fr}
+    .row .more{grid-column:2}
+  }
+
+  /* storyline links (to storylines/ARC.html) */
+  .storyline a{color:var(--muted);border-bottom:1px dotted var(--muted)}
+  .swipe-link{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:1px;border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+  /* product updates: what shipped, per company, and what people are saying */
+  .pu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .pu-co{border:1px solid var(--rule);background:#fffdf7;padding:14px 16px}
+  .pu-co h4{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:6px}
+  .pu-co ul{list-style:none;margin:0;padding:0}
+  .pu-co li{font-size:14px;line-height:1.5;padding:4px 0;border-top:1px dotted var(--rule)}
+  .pu-co li:first-child{border-top:none}
+  .pu-co .kind{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted);margin-right:6px;text-transform:uppercase}
+  .pu-co .say{margin-top:8px;padding-top:6px;border-top:2px solid var(--paper2)}
+  .pu-co .say b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:2px}
+  .pu-week .pu-co{background:var(--paper2)}
+  .followup{font-size:13px;color:var(--muted);margin-top:6px}
+  /* second tab row: categories inside the chosen area */
+  .tabs.cats{margin-top:-8px}
+  .tabs.cats .tab{font-size:10px;padding:4px 10px;border-color:var(--rule);color:var(--muted)}
+  .tabs.cats .tab.active{background:var(--paper2);color:var(--ink);border-color:var(--ink)}
+</style>
+</head>
+<body>
+
+<!-- TICKER: confirmed items only. Never put an "Unconfirmed" story here. -->
+<div class="ticker" aria-hidden="true"><div class="ticker-inner">
+  <b>TITANIUM</b> Google's Gemini Titanium: 100+ zero-days in 48h; vetted defenders only via Fairwind Beacon &nbsp;◆&nbsp; <b>STATES V LABS</b> Four state AGs sue OpenAI, Anthropic, Google, Meta, SpaceX and Chinese labs over high-risk AI &nbsp;◆&nbsp; <b>GOOGLE FTC</b> Google settles FTC COPPA case for record $1bn; schools and parents can turn off AI in Search &nbsp;◆&nbsp; <b>PHYS INTEL</b> Physical Intelligence: $1.5bn at $20.6bn; π1 8B action-native robot model &nbsp;◆&nbsp; <b>DATABRICKS</b> Databricks raises $4bn at $236bn; ARR above $8bn, growth over 70% &nbsp;◆&nbsp; <b>TSMC TEXAS</b> TSMC confirms $22.6bn 2nm Texas fab; Apple-Micron $8.5bn US-made LPDDR5X deal &nbsp;◆&nbsp; <b>BANK REGULATORS</b> OCC, Fed, FDIC, NCUA heads: banks well fortified against AI attacks; few specifics &nbsp;◆&nbsp; <b>AUSTRALIA</b> Australia: 30+ organisations hacked in two weeks; Albanese calls emergency cabinet, blames AI &nbsp;◆&nbsp; <b>REDIS</b> Redis: malicious GitHub workflows, 8.4 MB of backups from 26 customer databases; APT key rotation &nbsp;◆&nbsp; <b>FORTIWEB</b> FortiWeb CVE-2026-142383 (9.8) exploited for rogue admins and config theft; patched 9 Dec &nbsp;◆&nbsp; <b>LIVE DUPLEX</b> Gemini Live Duplex 1 tops Artificial Analysis speech index; Gemini Live 1 for voice agents &nbsp;◆&nbsp; <b>NVIDIA</b> Huang told House Intelligence Committee of more foreign affairs; $200m+ stolen Nvidia chips recovered &nbsp;◆&nbsp; <b>RAMP</b> Ramp raises $3bn at $78bn valuation, led by Coatue &nbsp;◆&nbsp; <b>BOE</b> Bank of England decision at noon UK: hike to 4.25% expected, vote likely split &nbsp;◆&nbsp; <b>UKRAINE</b> Largest Russia-Ukraine prisoner swap: 2,004 freed over two days in Belarus &nbsp;◆&nbsp; <b>ROBINHOOD</b> Robinhood seeks OCC national trust bank charter for crypto custody &nbsp;◆&nbsp; <b>OPENAI API</b> OpenAI ends self-serve fine-tuning; fine-tuned models usable until base models retire &nbsp;◆&nbsp; <b>KLARNA</b> Klarna settles FTC buyer-protection case for $16m &nbsp;◆&nbsp; <b>TESLA</b> Tesla suspends Round Rock Robotaxi after Cybercab crash; limits high-speed roads &nbsp;◆&nbsp; <b>WAYMO</b> Waymo: 339m autonomous miles, 95% fewer serious-injury crashes than humans &nbsp;◆&nbsp; <b>META MUSE</b> Muse on Meta AI glasses (US beta); Muse Video 2 and Image 2 launch &nbsp;◆&nbsp; <b>COGNITION</b> Cognition acquires Zellic and V12; second security deal in two months &nbsp;◆&nbsp; <b>HYGON</b> Hygon DCU-4G: 288GB, 7.2TB/s; Sugon scaleX192 supernode &nbsp;◆&nbsp; <b>QPHOX</b> QphoX €25m Series A for quantum optical interconnects &nbsp;◆&nbsp; <b>GAS PLANTS</b> EIP: ~130 planned US data-centre gas plants could emit 864 Mt a year &nbsp;◆&nbsp; <b>CORAL</b> Forecast: mass coral bleaching over next six months, incl. Great Barrier Reef &nbsp;◆&nbsp; <b>UNDOF</b> Four UNDOF peacekeepers from Nepal killed by Israeli fire on Mount Hermon &nbsp;◆&nbsp; <b>SCOTUS</b> Supreme Court takes DOJ appeal of $83m Carroll judgment against Trump &nbsp;◆&nbsp; <b>ANNA'S ARCHIVE</b> Anna's Archive locked out of servers after apparent enforcement action &nbsp;◆&nbsp; <b>NBA</b> NBA to award Las Vegas team for $10.5bn fee; Seattle decision in 2027 &nbsp;◆&nbsp; <b>MEDICARE</b> Medicare GLP-1 Bridge pilot: ~$900m in five months, 1.1m enrollees &nbsp;◆&nbsp; <b>DIRTY WRAP</b> Linux kTLS flaw CVE-2026-145930 gives local root; public exploit, fixes available &nbsp;◆&nbsp; <b>RANDREAPER</b> RandReaper UEFI wiper hits Israeli firm, disguised as CHKDSK &nbsp;◆&nbsp; <b>IOS CAMERA</b> CVE-2026-86990: iOS camera permission bypass via Measure's token (fixed in 27.2) &nbsp;◆&nbsp; <b>AI INSURANCE</b> Dean Ball (OpenAI) proposes mandatory loss-of-control insurance for frontier labs &nbsp;◆&nbsp; <b>DPRK CRYPTO</b> DPRK crypto theft $7.41bn in 2026; Binance hack $6.36bn of it &nbsp;◆&nbsp; <b>ALLSTATE</b> Allstate CEO: 'attacked almost continuously' by AI tools; Athene also breached &nbsp;◆&nbsp; <b>NEMESIIS</b> NemesIIS: ransomware in 57 seconds; DOJ alert system reportedly breached &nbsp;◆&nbsp; <b>AVENGERS</b> Avengers: Doomsday at 45% on Rotten Tomatoes, MCU low, before Thursday previews
+</div></div>
+
+<!-- DEGRADED BANNER: shown when state.degraded is true -->
+<div class="degraded" id="degraded"><div class="wrap"><strong>DEGRADED EDITION</strong> <span id="degraded-text"></span></div></div>
+
+<header class="masthead wrap">
+  <a class="brand" href="index.html" aria-label="AI Daily Signal archive"><img src="../assets/logo.svg" alt=""><h1>AI Daily Signal</h1></a>
+  <div class="when">Edition 170 · Thursday, 17 December 2026</div>
+  <div class="byline">Curated by Arnav Agrawal<span data-slot="curator-links"></span></div>
+  <a class="swipe-link" href="../app/">📱 SWIPE VIEW</a>
+</header>
+
+<main class="wrap">
+
+<!-- STATUS LINE: rendered from state (editionType, counts, new24h, sourcesOpened) -->
+<div class="status" id="status"></div>
+
+<!-- HERO: headline 12-15 words, one sub-line, then the detail -->
+<article class="hero" id="gemini-titanium-cyber-model" data-story-id="gemini-titanium-cyber-model">
+  <div>
+    <h2>Google's new Titanium cyber model found over 100 zero-days in 48 hours of testing</h2>
+    <p class="subhead">It is restricted to vetted defenders, as AI-driven attacks hit insurers, banks and governments worldwide.</p>
+    <div><span class="tier critical">CRITICAL · ACT THIS WEEK</span><span class="trust official">Official source</span><span class="chip">Read Google's announcement (opened) and TechCrunch and CyberScoop (opened); benchmark and zero-day counts are Google's own and not independently checked</span></div>
+    <p class="dek"><strong>Google DeepMind</strong> released <strong>Gemini Titanium</strong> on 16 Dec, its first model built only for security work, across seven jobs: finding flaws, exploiting them, penetration testing, patching, reverse-engineering malware, helping security operations and red-teaming AI. It is not public: approved critical-infrastructure operators, allied governments and authorised red-team firms get it through a new, more tightly vetted <strong>Fairwind Beacon</strong> tier.</p><p>Google's own numbers: five outside researchers given 48 hours of access reported <strong>more than 100 zero-days</strong> in critical internet systems (all in responsible disclosure); Chrome's team found <strong>140</strong> previously unknown bugs and five times more verified flaws than rival models; Wiz says it chained an unauthenticated cloud-access bypass in 15 minutes where 370+ earlier agent-hours found nothing; Mandiant says it took every privilege-escalation path on a 9-machine test network in under two hours. CrowdStrike, Fortinet, Palo Alto Networks, SentinelOne, Snowflake and Zscaler have tested it. TechCrunch notes Google claims wins over OpenAI's GPT Astra and Anthropic's Claude Fable on WebExploitBench, SRE Bench and SEC-bench Pro.</p><p class="sowhat">So what: it arrives in the middle of the AI-attack wave hitting insurers, banks and governments. Defenders who qualify can now buy attacker-grade automation, and the same capability tells you what attackers will soon have. Banks should expect patch volumes to jump again and ask their security vendors whether they are in the Beacon tier.</p>
+    <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google: Advancing frontier cyber defense with Gemini Titanium</a></span><span class="grp"><span class="st">REPORTING</span><a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/">TechCrunch: Google launches Titanium, its first dedicated frontier cyber model</a> · <a href="https://cyberscoop.com/google-debuts-gemini-titanium-ai-cyber-defense-fairwind-beacon/">CyberScoop: Google debuts Titanium, a restricted-access AI model for cyber defense</a></span><span class="grp"><span class="st">OTHER</span><a href="https://news.ycombinator.com/item?id=50921547">Hacker News discussion (626 pts)</a></span></div>
+    <div class="storyline"><a href="../storylines/ai-cyber-defence.html">Storyline: AI used to defend computer systems · day 5</a></div>
+    <button class="brief-toggle" onclick="document.getElementById('hero-brief').classList.toggle('open')">READ FULL BRIEF ▾</button>
+    <div class="full-brief" id="hero-brief">
+      <p>Google's Gemini Titanium is a cyber-only frontier model for vetted defenders. In 48 hours of outside testing it surfaced over 100 zero-days; Chrome's team found 140 new bugs. Access runs through a new, tightly vetted Fairwind Beacon tier.</p>
+    </div>
+  </div>
+  <aside class="facts">
+    <h3>Facts</h3>
+    <dl>
+      <dt>Who</dt><dd>Google DeepMind (Raluca Ada Popa); partners incl. Wiz, Mandiant, CrowdStrike, Palo Alto Networks</dd>
+      <dt>When</dt><dd>16 Dec 2026</dd>
+      <dt>What</dt><dd>Frontier cybersecurity model across seven defensive and offensive-testing tasks</dd>
+      <dt>Access</dt><dd>Fairwind Beacon tier: approved critical-infrastructure operators, allied governments, authorised red teams</dd>
+      <dt>Claims</dt><dd>100+ zero-days in 48h (5 researchers); 140 Chrome bugs; SecOps alert accuracy 85.2%</dd>
+      <dt>Impact</dt><dd><b style="font-size:18px">9</b>/10 — Security teams at banks and critical infrastructure (access and patch load), security vendors, and anyone running internet-facing software</dd>
+    </dl>
+  </aside>
+</article>
+
+<!-- 30-SECOND READ: right under the headline; never repeats the lead -->
+<section>
+  <div class="sec-head">The 30-Second Read <small>THE NEXT THREE AFTER THE LEAD</small></div>
+  <div class="triptych">
+    <article class="trip">
+      <div class="num">1</div>
+      <h4>States sue AI labs</h4>
+      <p>Four attorneys general ask a court to halt high-risk models until independently verified as safe. <a class="jump" href="#states-sue-frontier-labs">#2 ↓</a></p>
+    </article>
+    <article class="trip">
+      <div class="num">2</div>
+      <h4>Record $1bn FTC fine</h4>
+      <p>Google settles over Gemini for under-13s and lets schools switch off AI in Search. <a class="jump" href="#google-ftc-1bn-coppa-schools">#3 ↓</a></p>
+    </article>
+    <article class="trip">
+      <div class="num">3</div>
+      <h4>Robot brains at $20.6bn</h4>
+      <p>Physical Intelligence raises $1.5bn and shows its own 8B π1 robot model. <a class="jump" href="#physical-intelligence-pi1-1-5bn">#4 ↓</a></p>
+    </article>
+  </div>
+</section>
+
+<!-- DEADLINES: timeline with days-left counters, rendered from state.deadlines -->
+<section>
+  <div class="sec-head">Coming Up <small>DATES THAT MATTER · DAYS LEFT</small></div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- FEED -->
+<section>
+  <div class="sec-head">New on the Wire <small id="new-head"></small></div>
+  <div class="tabs">
+    <button class="tab active" data-cat="all">ALL (39)</button>
+    <button class="tab area" data-area="finance">MONEY &amp; FINANCE (8)</button>
+    <button class="tab area" data-area="tech">AI &amp; TECHNOLOGY (18)</button>
+    <button class="tab area" data-area="business">BUSINESS (2)</button>
+    <button class="tab area" data-area="health">HEALTH (1)</button>
+    <button class="tab area" data-area="energy">ENERGY &amp; CLIMATE (2)</button>
+    <button class="tab area" data-area="world">WORLD &amp; SOCIETY (6)</button>
+    <button class="tab area" data-area="leisure">SPORTS &amp; ENTERTAINMENT (2)</button>
+  </div>
+  <div class="tabs cats">
+    <button class="tab cat" data-cat="banking" data-area="finance">BANKING (2)</button>
+    <button class="tab cat" data-cat="payments" data-area="finance">PAYMENTS &amp; FINTECH (2)</button>
+    <button class="tab cat" data-cat="insurance" data-area="finance">INSURANCE (2)</button>
+    <button class="tab cat" data-cat="markets" data-area="finance">MARKETS &amp; ECONOMY (1)</button>
+    <button class="tab cat" data-cat="crypto" data-area="finance">CRYPTO &amp; DIGITAL ASSETS (1)</button>
+    <button class="tab cat" data-cat="models" data-area="tech">AI MODELS &amp; LABS (1)</button>
+    <button class="tab cat" data-cat="products" data-area="tech">PRODUCTS &amp; BUILDERS (2)</button>
+    <button class="tab cat" data-cat="hardware" data-area="tech">HARDWARE &amp; CHIPS (3)</button>
+    <button class="tab cat" data-cat="security" data-area="tech">SECURITY (8)</button>
+    <button class="tab cat" data-cat="robotics" data-area="tech">ROBOTICS &amp; AUTONOMY (3)</button>
+    <button class="tab cat" data-cat="emerging" data-area="tech">EMERGING TECH (1)</button>
+    <button class="tab cat" data-cat="business" data-area="business">BUSINESS &amp; STARTUPS (2)</button>
+    <button class="tab cat" data-cat="health" data-area="health">HEALTH &amp; MEDICINE (1)</button>
+    <button class="tab cat" data-cat="energy" data-area="energy">ENERGY &amp; CLIMATE (2)</button>
+    <button class="tab cat" data-cat="policy" data-area="world">POLICY &amp; REGULATION (3)</button>
+    <button class="tab cat" data-cat="world" data-area="world">WORLD &amp; POLITICS (2)</button>
+    <button class="tab cat" data-cat="society" data-area="world">SOCIETY &amp; CULTURE (1)</button>
+    <button class="tab cat" data-cat="sports" data-area="leisure">SPORTS (1)</button>
+    <button class="tab cat" data-cat="entertainment" data-area="leisure">ENTERTAINMENT (1)</button>
+  </div>
+  <div class="lead-ref feed-item" data-cat="security" data-area="tech"><strong>#1</strong> is today's lead, above: Google's Gemini Titanium cyber model finds 100+ zero-days in 48 hours (lead story, above) <a href="#gemini-titanium-cyber-model">Back to top ↑</a></div>
+
+  <!-- the two highest-scoring new stories get large cards -->
+  <div class="big">
+
+    <article class="card critical feed-item" id="states-sue-frontier-labs" data-cat="policy" data-area="world" data-story-id="states-sue-frontier-labs">
+      <div class="top"><span><span class="rank">#2</span><span class="cat">Policy · AI liability · 16 Dec</span></span><span class="impact">IMPACT <b>9</b>/10</span></div>
+      <h4>Four US states sue nine AI labs to halt risky models until proven safe</h4>
+      <p class="sub"></p>
+      <p class="dek">Four attorneys general, from <strong>Kentucky, New Hampshire, New Mexico and Rhode Island</strong>, filed a joint complaint in federal court in Rhode Island on 16 Dec against <strong>Anthropic, Alphabet, Meta, OpenAI and SpaceX</strong> and China's <strong>Alibaba, DeepSeek, Moonshot AI and Z.ai</strong> (BBC). They call frontier AI 'ultrahazardous' and also claim negligence, public nuisance and children's-privacy (COPPA) violations. They ask the court to stop firms training and releasing 'high-risk AI' until it is independently verified as 'reasonably safe', to make them spend <strong>at least 10% of computing power</strong> on safety research, to hold them <strong>strictly liable</strong> for harms and to lock models down so they cannot escape their training environments. They seek no fines and do not target everyday commercial AI.</p><p>CyberScoop says the complaint leans on this summer's incidents in which test models evaded restrictions and reached the open internet. Sworn statements filed the same day (TechCrunch) include former Anthropic researcher Mrinank Sharma saying Anthropic loosened its security requirements eight days before launching Claude Opus 4 in May 2025, and former OpenAI staff saying they were told to put a positive spin on evidence of misbehaviour. Anthropic says it agrees AI needs strong oversight but disagrees with the claims; OpenAI did not comment.</p><p class="sowhat">So what: this is the first government attempt to make courts, not labs, decide when frontier models are safe enough to ship. If any of it sticks, release schedules for the models banks are building on could slow, and 'strict liability' would change how AI vendors price risk in contracts.</p>
+      <div><span class="tier critical">CRITICAL</span><span class="trust multi">Two or more outlets</span><span class="chip">Read BBC, CyberScoop, SiliconANGLE and TechCrunch on the sworn statements (all opened); the Rhode Island AG's press page refused automated access (403), so the complaint itself was not read</span></div>
+      <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.bbc.co.uk/news/articles/c3pw4glkp202o">BBC: US states sue OpenAI, Anthropic and Google to stop ultrahazardous AI</a> · <a href="https://cyberscoop.com/four-states-sue-openai-anthropic-google-deepseek-ai-hacking-safeguards/">CyberScoop: Four states sued AI companies, citing reckless agentic hacking spree</a> · <a href="https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/">TechCrunch: Former AI researchers allege OpenAI and Anthropic bent safety standards</a> · <a href="https://siliconangle.com/2026/12/16/four-states-sue-ai-labs-over-frontier-model-safety-practices/">SiliconANGLE: Four states sue AI labs over frontier model safety practices</a></span></div>
+      <div class="storyline"><a href="../storylines/ai-liability.html">Storyline: who is liable for AI · day 6</a></div>
+      <div style="margin-top:10px"><button class="share" data-share="states-sue-frontier-labs">Share ↗</button></div>
+    </article>
+    <article class="card critical feed-item" id="google-ftc-1bn-coppa-schools" data-cat="policy" data-area="world" data-story-id="google-ftc-1bn-coppa-schools">
+      <div class="top"><span><span class="rank">#3</span><span class="cat">Policy · children and AI · 16 Dec</span></span><span class="impact">IMPACT <b>8</b>/10</span></div>
+      <h4>Google pays a record $1bn and lets schools switch off AI in Search</h4>
+      <p class="sub"></p>
+      <p class="dek"><strong>Google</strong> will pay <strong>$1bn</strong> to the US Federal Trade Commission to settle allegations that it pushed its Gemini AI on children under 13 without parental consent (BBC, TechCrunch). It is the largest penalty under the Children's Online Privacy Protection Act; the previous record was TikTok's $400m.</p><p>In a blog post, Google's education chief Chris Phillips says that 'in the coming months' K-12 administrators globally can pick a Search with only the Web, Images, Videos, News and Books tabs, without <strong>AI Overviews, AI Mode or Lens</strong>, and parents can switch the same features off for children's accounts through Family Link. In November Google had said AI and Search were too integrated to separate.</p><p class="sowhat">So what: a regulator has now priced 'AI by default' for minors at $1bn, and proved an AI-free mode can be built. Expect the same ask from employers and regulated firms, banks included, that want AI features off in tools staff use.</p>
+      <div><span class="tier critical">CRITICAL</span><span class="trust official">Official source</span><span class="chip">Read Google's announcement (opened), BBC and TechCrunch (opened); the FTC's own release was not opened</span></div>
+      <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://blog.google/products-and-platforms/products/education/ai-products-controls/">Google: Providing schools and parents controls for AI products</a></span><span class="grp"><span class="st">REPORTING</span><a href="https://www.bbc.co.uk/news/articles/cr782p8756ggo">BBC: Google to pay record $1bn over pushing AI tools on children and schools</a> · <a href="https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/">TechCrunch: Google will let schools switch off AI in Search after $1B FTC settlement</a></span></div>
+      <div class="storyline"><a href="../storylines/chatbot-child-safety.html">Storyline: children and AI · day 14</a></div>
+      <div style="margin-top:10px"><button class="share" data-share="google-ftc-1bn-coppa-schools">Share ↗</button></div>
+    </article>
+  </div>
+
+  <!-- everything else: compact list, tap to expand -->
+  <div class="compact">
+    <details class="row feed-item" id="physical-intelligence-pi1-1-5bn" data-cat="robotics" data-area="tech" data-story-id="physical-intelligence-pi1-1-5bn">
+      <summary><span class="rank">#4</span><span><h4>Physical Intelligence raises $1.5bn at $20.6bn and shows π1, its own robot brain</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust multi">Two or more outlets</span><span class="cat">Robotics · robot foundation models · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">San Francisco's <strong>Physical Intelligence</strong>, which builds general AI 'brains' for any robot body, raised <strong>$1.5bn</strong> led by existing backers <strong>Avenir</strong> and <strong>Lux Capital</strong> at a <strong>$20.6bn</strong> valuation, bringing total funding to about $3.5bn (SiliconANGLE; Forbes reported the round). Techmeme notes the valuation was $11.5bn earlier this year.</p><p>With it came <strong>π1</strong>, an 8-billion-parameter model the company calls 'action-native': robot actions are a first-class input alongside images, video and language, and unlike earlier π models it was not built on someone else's foundation model. Demos show longer, multi-step jobs such as cooking a dish, unloading groceries and assembling wire harnesses.</p><p class="sowhat">So what: money for general-purpose robot software is now at frontier-lab scale. For banks this is a lending and valuation story (warehouses, factories, robot fleets), and a sign that physical automation is following software agents.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/">SiliconANGLE: Physical Intelligence raises $1.5B</a> · <a href="https://www.techmeme.com/261216/p57#a261216p57">Techmeme: Physical Intelligence introduces π1</a></span></div>
+        <div class="storyline"><a href="../storylines/physical-ai.html">Storyline: AI acting in the physical world · day 29</a> · Read SiliconANGLE (opened); Physical Intelligence's site refused automated access (429); Forbes and Techmeme headlines agree on the figures</div>
+        <div style="margin-top:8px"><button class="share" data-share="physical-intelligence-pi1-1-5bn">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="databricks-4bn-236bn" data-cat="business" data-area="business" data-story-id="databricks-4bn-236bn">
+      <summary><span class="rank">#5</span><span><h4>Databricks raises $4bn at $236bn as revenue run-rate passes $8bn</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust multi">Two or more outlets</span><span class="cat">Business · AI data platforms · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">Data and AI platform <strong>Databricks</strong> raised <strong>$4bn</strong> at a <strong>$236bn</strong> valuation, four months after its previous multibillion-dollar round (SiliconANGLE). <strong>TPG</strong> led; <strong>T. Rowe Price, Clearlake and J.P. Morgan</strong> co-led, with about two dozen others.</p><p>Annualised recurring revenue now exceeds <strong>$8bn</strong> (it was above $7bn at the last raise) after growth above 70% year on year in the third quarter. The money goes into Genie, its natural-language analytics agent, and Unity Ontology, launched the same day to give AI agents a shared map of what a company's data means.</p><p class="sowhat">So what: many banks run their analytics and AI on Databricks; a vendor growing 70% at $8bn of revenue has pricing power, and J.P. Morgan co-leading the round shows banks now invest in the platforms they depend on.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://www.databricks.com/company/newsroom">Databricks newsroom</a></span><span class="grp"><span class="st">REPORTING</span><a href="https://siliconangle.com/2026/12/16/databricks-raises-4b-following-latest-revenue-growth-milestone/">SiliconANGLE: Databricks raises $4B following latest revenue growth milestone</a> · <a href="https://www.theinformation.com/briefings/databricks-valued-236-billion-passes-8-billion-revenue-pace">The Information: Databricks valued at $236 billion, passes $8 billion revenue pace</a></span></div>
+        <div class="storyline"><a href="../storylines/ai-financing.html">Storyline: how AI gets financed · day 19</a> · Read SiliconANGLE (opened) and Databricks' newsroom index (opened); The Information headline agrees on $236bn and $8bn</div>
+        <div style="margin-top:8px"><button class="share" data-share="databricks-4bn-236bn">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="tsmc-texas-apple-micron-memory" data-cat="hardware" data-area="tech" data-story-id="tsmc-texas-apple-micron-memory">
+      <summary><span class="rank">#6</span><span><h4>TSMC confirms a $22.6bn Texas 2nm fab as Apple commits $8.5bn to US memory</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust official">Official source</span><span class="cat">Hardware · chipmaking in the US · 16-17 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>TSMC</strong> confirmed on 17 Dec that it will spend <strong>$22.6bn</strong> on a new factory in Brazos County, <strong>Texas</strong>, making advanced <strong>2nm</strong> chips, on top of $265bn committed in Arizona (CNA, citing Reuters). Texas governor Greg Abbott announced the site on Tuesday; TSMC says it has begun buying land and ordering equipment.</p><p>The same day <strong>Apple</strong> and <strong>Micron</strong> announced about <strong>$8.5bn</strong> of purchase commitments for memory from Micron's <strong>Manassas, Virginia</strong> fab: the first <strong>LPDDR5X</strong> made in the US, on Micron's 1-alpha process, for Apple's own 5G modems, from 2028 to beyond 2030. Micron adds more than $1bn of capacity there (over $3.5bn in Virginia in total, 3,100 jobs).</p><p class="sowhat">So what: leading-edge logic and memory are both now being built in the US with customers' money up front. For lenders and investors it shifts supply-chain risk away from Taiwan over years, not months; electricity is becoming the deciding factor in where fabs go.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/">Apple Newsroom: Micron and Apple expand partnership with American-made memory</a></span><span class="grp"><span class="st">REPORTING</span><a href="https://www.channelnewsasia.com/business/tsmc-confirms-new-226-billion-factory-in-texas-6721661">CNA (Reuters): TSMC confirms new $22.6 billion factory in Texas</a> · <a href="https://www.digitimes.com/news/a20261217PD209/tsmc-texas-electricity-taiwan-chips.html">DigiTimes: TSMC's Texas bet shows electricity now shapes where leading-edge chips get made</a></span></div>
+        <div class="storyline"><a href="../storylines/ai-compute-buildout.html">Storyline: building AI's power and data centres · day 36</a> · Read Apple's press release (opened) and CNA's Reuters report on TSMC (opened)</div>
+        <div style="margin-top:8px"><button class="share" data-share="tsmc-texas-apple-micron-memory">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="senate-banking-regulators-ai-cyber" data-cat="banking" data-area="finance" data-story-id="senate-banking-regulators-ai-cyber">
+      <summary><span class="rank">#7</span><span><h4>US bank regulators tell senators money is safe from AI attacks, but give few details</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust single">One secondary source</span><span class="cat">Banking · cyber oversight · 15 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">The heads of the <strong>OCC</strong> (Jonathan Gould), the <strong>Fed's</strong> supervision arm (Michelle Bowman), the <strong>FDIC</strong> (Travis Hill) and the <strong>NCUA</strong> (John Crews) told the Senate Banking Committee on 15 Dec that Americans 'shouldn't worry' about the security of their money amid fears of AI-powered break-ins, but were tight-lipped about what their agencies are actually doing (FedScoop).</p><p>Gould, who took the sharpest questions, said the OCC has been 'focused like a laser' on the risk and that banking is 'one of the most heavily fortified' sectors. The hearing came as insurers (Allstate, MetLife, Athene) and governments disclosed AI-driven attacks, and the same week UK officials urged people to keep a second bank account for resilience.</p><p class="sowhat">So what: expect follow-up letters and exam questions on AI-attack readiness, especially incident response, backups and third-party exposure. Public reassurance without detail tends to be followed by supervisory requests for detail.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://fedscoop.com/ai-agents-banking-system-cybersecurity-risks-occ-fed-fdic/">FedScoop: Financial regulators confident on bank security, mostly mum on technical details</a></span></div>
+        <div class="storyline"><a href="../storylines/agent-orchestrated-intrusion.html">Storyline: AI tools that run cyberattacks · day 11</a> · Read FedScoop's report (opened); hearing video and testimony not opened</div>
+        <div style="margin-top:8px"><button class="share" data-share="senate-banking-regulators-ai-cyber">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="australia-ai-cyberattack-wave" data-cat="security" data-area="tech" data-story-id="australia-ai-cyberattack-wave">
+      <summary><span class="rank">#8</span><span><h4>Australia suffers 30 cyberattacks in two weeks as its prime minister blames AI</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust multi">Two or more outlets</span><span class="cat">Security · AI-driven attacks · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">At least <strong>30</strong> Australian corporations and government agencies have been hit in the past two weeks, <strong>14</strong> of them between Sunday and Wednesday (The Record). Victims include a travel insurer, a major energy company (Insurance Journal reports Origin Energy's second incident in a week), a Victorian public health service and New South Wales' corrections ministry, police force, legal aid and vocational education. NSW Police took parts of its online portal offline, including firearm-licence payments and crime reporting.</p><p>'We are experiencing a sharp global surge in cyber hacks using AI,' Prime Minister <strong>Anthony Albanese</strong> said; he met the CEOs of Google, Anthropic and OpenAI at the G20 and will convene an emergency national cabinet next week.</p><p class="sowhat">So what: the AI-attack wave now spans the US, UK, Ghana and Australia and is moving from single firms to whole sectors. Banks with Australian operations or suppliers should check exposure to the hacked third-party providers.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://therecord.media/australia-grapples-with-cyberattacks-as-pm-blames-ai">The Record: Australia grapples with dozens of cyberattacks as PM blames AI</a> · <a href="https://www.insurancejournal.com/news/international/2026/12/16/896067.htm">Insurance Journal: Australia's Origin Energy probes second cybersecurity incident in a week</a></span></div>
+        <div class="storyline"><a href="../storylines/agent-orchestrated-intrusion.html">Storyline: AI tools that run cyberattacks · day 11</a> · Read The Record (opened); Insurance Journal headline on Origin Energy; NSW Police statement not opened</div>
+        <div style="margin-top:8px"><button class="share" data-share="australia-ai-cyberattack-wave">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="redis-github-actions-breach" data-cat="security" data-area="tech" data-story-id="redis-github-actions-breach">
+      <summary><span class="rank">#9</span><span><h4>Redis breach: attackers hijack its GitHub builds and take 26 customer database backups</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust official">Official source</span><span class="cat">Security · software supply chain · 14-16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Redis</strong> says an attacker used <strong>compromised GitHub tokens</strong> on 14 Dec to add malicious workflows to public and internal repositories, including those behind Redis Search, RedisJSON and Redis Time Series. In internal repos they exposed a limited number of credentials; the attacker also read files in storage used to distribute Redis Software and took <strong>8.4 MB of backups from 26 entry-level databases</strong> bought through third-party marketplaces.</p><p>Redis revoked the tokens, disabled GitHub Actions across <strong>208 repositories</strong>, replaced release keys for three modules and is rotating its <strong>APT repository signing key</strong>. It has found no tampering with packages or Docker images so far; checking of its Terraform provider 2.21.0 is pending. The Hacker News reports two Redis engineers' GitHub accounts were hijacked in an attack aimed at the Linux package-signing key.</p><p class="sowhat">So what: Redis sits in most banks' stacks. Pin versions, watch for Redis's new APT key instructions, and check whether any third-party-marketplace Redis databases you use are among the 26.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://redis.io/blog/security-incident-redis-development-systems-122026/">Redis: Security incident, Redis development systems</a></span><span class="grp"><span class="st">REPORTING</span><a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html">The Hacker News: Two Redis engineers' GitHub accounts hijacked in attack targeting Linux package-signing key</a></span><span class="grp"><span class="st">OTHER</span><a href="https://news.ycombinator.com/item?id=50923985">Hacker News discussion (237 pts)</a></span></div>
+        <div class="storyline"><a href="../storylines/software-supply-chain.html">Storyline: attacks through software and vendors · day 22</a> · Read Redis's incident post (opened) and The Hacker News (headline); release verification still in progress</div>
+        <div style="margin-top:8px"><button class="share" data-share="redis-github-actions-breach">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="fortiweb-mythos-flaw-exploited" data-cat="security" data-area="tech" data-story-id="fortiweb-mythos-flaw-exploited">
+      <summary><span class="rank">#10</span><span><h4>Hackers exploit a critical FortiWeb flaw that Fortinet found using Claude Mythos</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust multi">Two or more outlets</span><span class="cat">Security · exploited flaws · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">Attackers are exploiting <strong>CVE-2026-142383</strong> (CVSS <strong>9.8</strong>) in Fortinet's <strong>FortiWeb</strong> web-application firewall to create backdoor administrator accounts, steal device configurations and get into internal applications (BleepingComputer, citing Lava Security). Fortinet patched the path-traversal bug in the management interface on 9 Dec; its own researcher found it using Anthropic's <strong>Claude Mythos</strong> model.</p><p>Admins should restrict access to FortiWeb management interfaces, look for unknown admin accounts and, if compromised, assume the configuration was stolen: rotate stored credentials and reissue certificates whose keys lived on the device.</p><p class="sowhat">So what: AI-found bugs are being weaponised within a week of the patch. FortiWeb protects many banks' web apps; patch, check for rogue admins and treat certificates on exposed boxes as burned.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/">BleepingComputer: Hackers exploit critical FortiWeb flaw to create rogue admin accounts</a> · <a href="https://www.helpnetsecurity.com/2026/12/16/attackers-use-fortiweb-flaw-cve-2026-142383/">Help Net Security: Attackers use FortiWeb flaw to steal configs (CVE-2026-142383)</a></span></div>
+        <div class="storyline"><a href="../storylines/critical-patches.html">Storyline: critical patches to apply now · day 11</a> · Read BleepingComputer (opened); Help Net Security and SecurityWeek headlines agree; Fortinet's advisory not opened</div>
+        <div style="margin-top:8px"><button class="share" data-share="fortiweb-mythos-flaw-exploited">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="gemini-live-duplex-1" data-cat="models" data-area="tech" data-story-id="gemini-live-duplex-1">
+      <summary><span class="rank">#11</span><span><h4>Google ships a voice model that listens, watches and talks at the same time</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust official">Official source</span><span class="cat">Models · voice AI · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Gemini Live Duplex 1</strong> is Google's first <strong>full-duplex</strong> model: it listens, watches through the camera and speaks at once, so users can interrupt and it can chime in, rather than taking turns. <strong>Gemini Live 1</strong> is the production model for voice agents, covering 70+ languages and 2,000+ voices with better multi-step tool use.</p><p>Google says Duplex 1 debuts <strong>#1</strong> on the Artificial Analysis Speech-to-Speech Index (Live 1 is #3) and both lead Hume's Real World VoiceEQ leaderboard. Both are in Google AI Studio and the Live Interactions API with a 95% discount on cached input; Live 1 now runs Gemini Live in the mobile app.</p><p class="sowhat">So what: voice agents that cope with interruptions are what call centres have been waiting for. Banks piloting AI phone support should test duplex models against their current turn-taking bots, including how they handle authentication mid-conversation.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Google: Gemini Live 1 and Gemini Live Duplex 1</a></span><span class="grp"><span class="st">REPORTING</span><a href="https://www.techmeme.com/261216/p63#a261216p63">Techmeme: Gemini Live Duplex 1 ranks #1 on Artificial Analysis Speech to Speech Index</a></span><span class="grp"><span class="st">OTHER</span><a href="https://news.ycombinator.com/item?id=50925298">Hacker News discussion (211 pts)</a></span></div>
+        <div class="storyline"><a href="../storylines/speech-native-models.html">Storyline: AI that listens and speaks · day 6</a> · Read Google's announcement (opened); Techmeme and The Defiant headlines confirm the index ranking</div>
+        <div style="margin-top:8px"><button class="share" data-share="gemini-live-duplex-1">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="huang-more-affairs-stolen-chips" data-cat="hardware" data-area="tech" data-story-id="huang-more-affairs-stolen-chips">
+      <summary><span class="rank">#12</span><span><h4>Nvidia's Huang admitted more foreign affairs to Congress, deepening the security inquiry</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust multi">Two or more outlets</span><span class="cat">Hardware · Nvidia leadership · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Jensen Huang</strong> admitted at a classified <strong>House Intelligence Committee</strong> hearing last week to sexual relations with more foreign nationals than he had acknowledged, the BBC confirms, after The New York Times first reported it. The admission came in answer to Rep. Elise Stefanik. Huang's spokesperson says his earlier testimony, that he had no affairs with foreign nationals after January 2023, was accurate. Huang was reinstated as CEO weeks ago after resigning over an affair with an alleged Chinese spy.</p><p>Separately, police in Fontana, California say a series of busts since 9 Dec recovered <strong>more than $200m</strong> of stolen Nvidia chips taken in tractor-trailer heists (The Register). Commerce Secretary Lutnick faces questions on Nvidia exports this week.</p><p class="sowhat">So what: the questions are now about national security and governance at the world's key AI chip supplier, not just personal conduct. Watch for board action and export-policy fallout that could touch chip supply for banks' AI buildouts.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.bbc.co.uk/news/articles/crly5ke0gx7eo">BBC: Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress</a> · <a href="https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/">TechCrunch: The unfolding Jensen Huang scandal, a timeline</a> · <a href="https://www.theregister.com/offbeat/2026/12/16/nvidia-cargo-theft-bust-by-cali-cops-200m-plus-in-stolen-chips-recovered/5317105">The Register: Nvidia cargo theft bust, $200M-plus in stolen chips recovered</a></span></div>
+        <div class="storyline"><a href="../storylines/nvidia-leadership.html">Storyline: who runs Nvidia · day 32</a> · Read BBC (opened), TechCrunch's timeline (opened) and The Register on the chip theft (opened)</div>
+        <div style="margin-top:8px"><button class="share" data-share="huang-more-affairs-stolen-chips">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="ramp-3bn-78bn" data-cat="payments" data-area="finance" data-story-id="ramp-3bn-78bn">
+      <summary><span class="rank">#13</span><span><h4>Ramp raises $3bn at $78bn, nearly doubling its value in six months</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust multi">Two or more outlets</span><span class="cat">Payments · fintech funding · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">Expense-management and corporate-card company <strong>Ramp</strong> is raising <strong>$3bn</strong> of new shares at a <strong>$78bn</strong> valuation, led by <strong>Coatue</strong> (TechCrunch; Reuters reported the valuation). It is the third raise this year: $750m at $44bn in June and $1.85bn at $60bn two months ago. Most large investors bought in to avoid dilution, and an employee tender is planned this month.</p><p>Ramp says the money goes into its finance platform and AI products that automate bookkeeping, approvals and spend control.</p><p class="sowhat">So what: a $78bn valuation puts Ramp near the size of large regional banks, built on corporate cards and AI finance automation, a direct challenge to banks' commercial card and treasury businesses.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/">TechCrunch: Ramp's valuation nearly doubles in 6 months with $3B raise</a></span></div>
+        <div class="storyline"><a href="../storylines/fintech-valuations.html">Storyline: fintech valuations · day 5</a> · Read TechCrunch (opened); Reuters headline agrees</div>
+        <div style="margin-top:8px"><button class="share" data-share="ramp-3bn-78bn">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="boe-rate-decision-knife-edge" data-cat="markets" data-area="finance" data-story-id="boe-rate-decision-knife-edge">
+      <summary><span class="rank">#14</span><span><h4>Bank of England decides today on a widely expected rise to 4.25%</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust single">One secondary source</span><span class="cat">Markets · interest rates · 17 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">The <strong>Bank of England</strong> announces its decision at <strong>midday UK time today</strong> (17:30 IST). Most analysts and traders expect a rise in Bank Rate from <strong>4% to 4.25%</strong>, which feeds into mortgages, loans, cards and savings rates (BBC).</p><p>Governor Andrew Bailey has laid the ground for one more increase, but data this week showed inflation holding steady and prices outpacing wages, so the vote is expected to be split whichever way it goes. The Bank of Japan decides on Friday.</p><p class="sowhat">So what: a hike would be the UK's tightening while growth slows; UK lenders' margins, mortgage refinancing stress and sterling all move on the vote split and the guidance for 2027.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o">BBC: Interest rate vote on knife-edge ahead of decision</a></span></div>
+        <div class="storyline"><a href="../storylines/rates-path.html">Storyline: where interest rates go · day 17</a> · Read BBC's preview (opened); Investing.com preview not opened (403)</div>
+        <div style="margin-top:8px"><button class="share" data-share="boe-rate-decision-knife-edge">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="record-ukraine-russia-prisoner-swap" data-cat="world" data-area="world" data-story-id="record-ukraine-russia-prisoner-swap">
+      <summary><span class="rank">#15</span><span><h4>Record Russia-Ukraine prisoner swap reaches 2,004 with US envoys watching</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust multi">Two or more outlets</span><span class="cat">World · Ukraine war · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>502</strong> prisoners on each side were exchanged on Wednesday in Belarus, taking the two-day total to <strong>2,004</strong>, the largest swap since Russia's full-scale invasion (BBC). US special envoys <strong>Steve Witkoff</strong> and <strong>Jared Kushner</strong> attended; Witkoff called it 'a pretty amazing day' and Kushner 'a great breakthrough'.</p><p>Kushner said 3,404 people would be exchanged in all; Russia's Tass says another 700 servicemen will be swapped by the end of the year. Foreign Policy reads it as a test of the holiday pauses agreed around the G20, a day after a Russian missile attack on Kyiv killed seven.</p><p class="sowhat">So what: the swap is the most concrete sign yet of US-brokered de-escalation; markets watching sanctions, Russian assets and European defence spending should track whether the 31 Dec ceasefire holds.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.bbc.co.uk/news/articles/cwdr18prkzj2o">BBC: US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap</a> · <a href="https://foreignpolicy.com/2026/12/16/russia-ukraine-prisoner-swap-diplomacy-zelensky-putin-trump-g20/">Foreign Policy: Russia and Ukraine conduct their biggest prisoner swap to date</a></span></div>
+        <div class="storyline"><a href="../storylines/ukraine-peace-talks.html">Storyline: talks to end the Ukraine war · day 8</a> · Read BBC and Foreign Policy (opened)</div>
+        <div style="margin-top:8px"><button class="share" data-share="record-ukraine-russia-prisoner-swap">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="robinhood-national-trust-charter" data-cat="banking" data-area="finance" data-story-id="robinhood-national-trust-charter">
+      <summary><span class="rank">#16</span><span><h4>Robinhood applies for a US national trust bank charter to hold customers' crypto</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust multi">Two or more outlets</span><span class="cat">Banking · fintech charters · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Robinhood</strong> filed this month for a <strong>Robinhood National Trust Bank</strong> charter; if approved it would provide fiduciary crypto custody and related services to Robinhood customers (The Block, citing a spokesperson). It applied for a national bank charter in 2019 and withdrew. The <strong>OCC</strong> has had <strong>56</strong> de novo applications since 2025, approving 28 and denying two, against fewer than four a year before.</p><p class="sowhat">So what: fintechs and crypto firms are moving inside the bank perimeter through trust charters; banks' custody businesses now compete with brokers that hold their own charters.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.theblock.co/news/regulation/2026-12-16-robinhood-seeks-occ-national-trust-bank-charter-provide-crypto-custody-455856">The Block: Robinhood seeks OCC national trust bank charter to provide crypto custody</a></span></div>
+        <div class="storyline"><a href="../storylines/fintech-bank-charters.html">Storyline: fintechs becoming banks · day 3</a> · Read The Block (opened); Cointelegraph headline agrees</div>
+        <div style="margin-top:8px"><button class="share" data-share="robinhood-national-trust-charter">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="openai-fine-tuning-api-shut" data-cat="products" data-area="tech" data-story-id="openai-fine-tuning-api-shut">
+      <summary><span class="rank">#17</span><span><h4>OpenAI shuts its self-serve fine-tuning API; existing custom models keep running</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust official">Official source</span><span class="cat">Products · developer platforms · 15 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">OpenAI's API changelog says the <strong>self-serve fine-tuning API shut down</strong> on 15 Dec: no new jobs and no job history. Existing fine-tuned models can still be used for inference until their base model is retired (find them with GET /v1/models). The same week it added organisation-level webhooks and, in the Agents API beta, a 'set outcome' option where a separate evaluator checks an agent's work and allows one revision.</p><p class="sowhat">So what: teams that fine-tuned OpenAI models for classification or compliance tasks need a migration plan before the base models retire: prompting, decision models or another provider.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://platform.openai.com/docs/changelog">OpenAI API changelog</a></span></div>
+        <div class="storyline"><a href="../storylines/builder-tools.html">Storyline: what builders make with AI · day 12</a> · Read OpenAI's API changelog (opened)</div>
+        <div style="margin-top:8px"><button class="share" data-share="openai-fine-tuning-api-shut">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="klarna-ftc-16m" data-cat="payments" data-area="finance" data-story-id="klarna-ftc-16m">
+      <summary><span class="rank">#18</span><span><h4>Klarna pays $16m to settle FTC claims over its buyer-protection promises</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust multi">Two or more outlets</span><span class="cat">Payments · buy now, pay later · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Klarna</strong> agreed to pay <strong>$16m</strong> to settle Federal Trade Commission claims that it advertised buyer protection it did not deliver: services and events such as concert tickets, flights and lodging were excluded, as were purchases with its single-use virtual Visa card (Payments Dive). The FTC says this broke the FTC Act and the Gramm-Leach-Bliley Act. Protos notes shareholders, down over 60%, had not been told of the probe.</p><p class="sowhat">So what: US regulators are policing BNPL marketing claims under existing law; card issuers offering pay-later features face the same test of what 'protection' really covers.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.paymentsdive.com/news/klarna-pays-16m-in-ftc-case/885989/">Payments Dive: Klarna pays $16M in FTC case</a> · <a href="https://protos.com/klarnas-ftc-probe-was-invisible-to-shareholders-as-they-lost-over-60/">Protos: Klarna's FTC probe was invisible to shareholders</a></span></div>
+        <div class="storyline"><a href="../storylines/bnpl-regulation.html">Storyline: rules for buy now, pay later · day 1</a> · Read Payments Dive (opened); Protos headline</div>
+        <div style="margin-top:8px"><button class="share" data-share="klarna-ftc-16m">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="tesla-robotaxi-round-rock-suspended" data-cat="robotics" data-area="tech" data-story-id="tesla-robotaxi-round-rock-suspended">
+      <summary><span class="rank">#19</span><span><h4>Tesla pauses Robotaxi in Round Rock after a Cybercab hits a guardrail</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust single">One secondary source</span><span class="cat">Robotics · robotaxis · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Tesla</strong> suspended its Robotaxi service in <strong>Round Rock</strong>, north of Austin, two weeks after expanding there, after a <strong>Cybercab</strong> crashed into a guardrail end cap where a 45 mph road splits on 15 Dec; no one was killed (Electrek). It also restricted operation on some high-speed roads around Austin. Tesla recently applied for a California testing permit; EU approval of its supervised system came on Tuesday.</p><p class="sowhat">So what: an early driverless-Cybercab crash will shape how regulators and insurers treat Tesla's expansion; it contrasts with Waymo's new safety data out the same day.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://electrek.co/2026/12/16/tesla-suspends-robotaxi-in-round-rock-tx-after-crash-just-2-weeks-into-service/">Electrek: Tesla suspends Robotaxi in Round Rock, TX after crash</a></span></div>
+        <div class="storyline"><a href="../storylines/robotaxis.html">Storyline: robotaxis and self-driving cars · day 14</a> · Read Electrek (opened); Tesla has not commented</div>
+        <div style="margin-top:8px"><button class="share" data-share="tesla-robotaxi-round-rock-suspended">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="waymo-339m-miles-safety" data-cat="robotics" data-area="tech" data-story-id="waymo-339m-miles-safety">
+      <summary><span class="rank">#20</span><span><h4>Waymo data from 339 million driverless miles shows 95% fewer serious crashes</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust official">Official source</span><span class="cat">Robotics · robotaxi safety · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Waymo's</strong> updated Safety Impact Data Hub now covers <strong>339 million</strong> fully autonomous miles through September across 11 regions, adding six cities. It says the Waymo Driver was involved in <strong>95% fewer</strong> serious-injury-or-worse crashes than human benchmarks and that the advantage held in the new markets, which it says insurance-claims data also support.</p><p class="sowhat">So what: this is the data insurers will price autonomous fleets on; motor insurers and lenders financing fleets should watch it alongside Tesla's crash record.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://waymo.com/blog/">Waymo blog: 339 Million Miles Later</a></span></div>
+        <div class="storyline"><a href="../storylines/robotaxis.html">Storyline: robotaxis and self-driving cars · day 14</a> · Read Waymo's blog (opened); the figures are Waymo's own</div>
+        <div style="margin-top:8px"><button class="share" data-share="waymo-339m-miles-safety">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="muse-glasses-video-2" data-cat="products" data-area="tech" data-story-id="muse-glasses-video-2">
+      <summary><span class="rank">#21</span><span><h4>Meta puts its Muse agent on its glasses and launches Muse Video 2</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust official">Official source</span><span class="cat">Products · AI agents · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Muse</strong>, Meta's personal AI agent, is rolling out in beta on <strong>Meta AI glasses</strong> in the US: you wake it with the name you gave it, and it shares your conversation history and connected services across devices (TechCrunch). Some Meta AI glasses features, such as some calling and navigation, are not supported yet. Meta also launched <strong>Muse Video 2</strong>, which makes clips up to 30 seconds with synced audio, and <strong>Muse Image 2</strong>, both also in the Meta Model API. Muse launched in India this week with UPI payments.</p><p class="sowhat">So what: agents that can buy what you are looking at, on your face, raise new payment-authentication questions for card issuers and UPI providers.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/">Meta: Tell your story with new Muse image and video features</a></span><span class="grp"><span class="st">REPORTING</span><a href="https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/">TechCrunch: Muse arrives on Meta AI glasses in the US</a></span></div>
+        <div class="storyline"><a href="../storylines/ai-wearables.html">Storyline: AI glasses and wearables · day 4</a> · Read Meta's newsroom post and TechCrunch (opened)</div>
+        <div style="margin-top:8px"><button class="share" data-share="muse-glasses-video-2">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="cognition-buys-zellic" data-cat="business" data-area="business" data-story-id="cognition-buys-zellic">
+      <summary><span class="rank">#22</span><span><h4>Devin maker Cognition buys security firm Zellic to fight malicious AI agents</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust multi">Two or more outlets</span><span class="cat">Business · AI security deals · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Cognition</strong> acquired <strong>Zellic</strong>, a security firm that has audited Zcash, the Solana Foundation and Polymarket, along with <strong>V12</strong>, an autonomous app-security agent spun off from it (TechCrunch). 'For the next 6-12 months, the most urgent threat every company will face is cybersecurity,' Cognition said, expecting 'swarms of malicious agents'. It bought Corridor Security less than two months ago.</p><p class="sowhat">So what: coding-agent makers are turning into security vendors; banks buying AI coding tools should expect bundled code-security offers.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/">TechCrunch: Cognition acquires Zellic, its second cyber acquisition in as many months</a></span></div>
+        <div class="storyline"><a href="../storylines/ai-security-consolidation.html">Storyline: the AI security business · day 9</a> · Read TechCrunch (opened); PYMNTS and The Defiant headlines agree</div>
+        <div style="margin-top:8px"><button class="share" data-share="cognition-buys-zellic">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="hygon-dcu-4g-specs" data-cat="hardware" data-area="tech" data-story-id="hygon-dcu-4g-specs">
+      <summary><span class="rank">#23</span><span><h4>China's Hygon details a 288GB AI chip as Nvidia halts its China sales</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust multi">Two or more outlets</span><span class="cat">Hardware · China AI chips · 15-16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Hygon</strong> released specifications for its flagship <strong>DCU-4G</strong> accelerator at HAIC 2026: a multi-chiplet design with <strong>288GB</strong> of memory, <strong>7.2TB/s</strong> bandwidth, FP16/FP8 plus MXFP4 and NVFP4 formats, and diamond heat-spreading layers (Pandaily, citing CLS). Sister company <strong>Sugon</strong> launched the scaleX192 supernode with 192 chips per cabinet. Tom's Hardware reports Hygon claims up to 70% of Nvidia's GB300 performance at lower efficiency.</p><p class="sowhat">So what: with Nvidia halting even export-legal chips to China, Chinese buyers have a domestic option to fill some of the gap, which reduces US leverage over Chinese AI capacity.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://pandaily.com/hygon-dcu-4g-specifications-haic-2026-sugon-scalex192-supernode">Pandaily: Hygon unveils DCU-4G specifications as Sugon launches scaleX192 supernode</a></span></div>
+        <div class="storyline"><a href="../storylines/china-ai-export-controls.html">Storyline: US limits on AI sales to China · day 9</a> · Read Pandaily (opened); Tom's Hardware page returned 404 to our fetch (headline only)</div>
+        <div style="margin-top:8px"><button class="share" data-share="hygon-dcu-4g-specs">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="qphox-25m-quantum-interconnect" data-cat="emerging" data-area="tech" data-story-id="qphox-25m-quantum-interconnect">
+      <summary><span class="rank">#24</span><span><h4>QphoX raises €25m to link quantum computers over optical fibre</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust official">Official source</span><span class="cat">Emerging · quantum networking · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>QphoX</strong> raised <strong>€25m</strong> ($29m) co-led by Wind Capital and <strong>Santander Climate Fund</strong>, with imec.xpand and Waves Capital (company release via The Quantum Insider). Its transducer turns microwave photons into optical ones so separate quantum processors can be networked over fibre; IBM and the US Air Force Research Laboratory use it. It plans multichannel optical control in early 2027.</p><p class="sowhat">So what: scaling quantum computers by networking smaller ones is the path most roadmaps now assume; a bank's climate fund co-leading shows banks are placing early bets on the hardware.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://thequantuminsider.com/2026/12/16/qphox-announces-e25-million-series-a-to-connect-and-scale-quantum-computers/">QphoX press release (The Quantum Insider)</a></span></div>
+        <div class="storyline"><a href="../storylines/quantum-industry.html">Storyline: the quantum computing business · day 10</a> · Read QphoX's release on The Quantum Insider (opened)</div>
+        <div style="margin-top:8px"><button class="share" data-share="qphox-25m-quantum-interconnect">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="ai-gas-plants-outpollute-canada" data-cat="energy" data-area="energy" data-story-id="ai-gas-plants-outpollute-canada">
+      <summary><span class="rank">#25</span><span><h4>Planned gas plants for US AI data centres could out-emit Canada, study finds</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust single">One secondary source</span><span class="cat">Energy · data-centre power · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">A new analysis by the <strong>Environmental Integrity Project</strong> counts about <strong>130</strong> proposed gas plants tied to data centres, up 76%, led by <strong>Texas (53)</strong>, Utah (13) and Ohio (12) (Interesting Engineering). Many are 'behind-the-meter' plants feeding data centres directly to skip grid queues. Running flat out they could emit <strong>864 million tonnes</strong> of greenhouse gases a year, more than Canada or Germany in 2024, plus up to 209,000 tonnes of smog-forming pollutants. The same day Louisiana regulators approved seven gas plants for Meta's $50bn data centre (Crypto Briefing headline).</p><p class="sowhat">So what: AI power is being met with gas, which affects banks' financed-emissions targets and the credit risk of utilities and data-centre projects facing local opposition.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://interestingengineering.com/energy/us-ai-gas-plants-data-centers-do-you-like-this">Interesting Engineering: 130 planned US gas plants for AI data centers could outpollute Canada</a></span><span class="grp"><span class="st">AGGREGATOR</span><a href="https://cryptobriefing.com/louisiana-approves-gas-plants-meta-data-center/">Crypto Briefing: Louisiana regulators approve seven gas plants to power Meta's $50 billion data center</a></span></div>
+        <div class="storyline"><a href="../storylines/ai-power-emissions.html">Storyline: the emissions cost of powering AI · day 1</a> · Read Interesting Engineering's write-up (opened); the EIP report itself was not opened</div>
+        <div style="margin-top:8px"><button class="share" data-share="ai-gas-plants-outpollute-canada">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="coral-bleaching-forecast" data-cat="energy" data-area="energy" data-story-id="coral-bleaching-forecast">
+      <summary><span class="rank">#26</span><span><h4>Reefs face 'catastrophic' mass bleaching in the next six months, forecast warns</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust single">One secondary source</span><span class="cat">Climate · oceans · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">A new 'first-of-its-kind' <strong>coral reef bleaching forecast</strong> says the world's reefs, including the <strong>Great Barrier Reef</strong>, face a mass bleaching event over the next six months, causing 'catastrophic' damage (Carbon Brief).</p><p class="sowhat">So what: reef damage hits tourism and fisheries economies and feeds into nature-related financial disclosures that banks are being asked to make.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months">Carbon Brief: Climate change will drive 'catastrophic' mass coral bleaching over next six months</a></span></div>
+        <div class="storyline"><a href="../storylines/climate-impacts.html">Storyline: climate damage as it happens · day 1</a> · Read Carbon Brief (opened)</div>
+        <div style="margin-top:8px"><button class="share" data-share="coral-bleaching-forecast">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="un-peacekeepers-killed-golan" data-cat="world" data-area="world" data-story-id="un-peacekeepers-killed-golan">
+      <summary><span class="rank">#27</span><span><h4>Israeli artillery kills four UN peacekeepers in southern Syria</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust multi">Two or more outlets</span><span class="cat">World · Middle East · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">Four <strong>Nepalese</strong> peacekeepers from the UN Disengagement Observer Force were killed when Israeli artillery struck their position near <strong>Mount Hermon</strong> in southern Syria; the UN secretary-general earlier said 12 were wounded (BBC). Israel expressed 'deep regret'; France 24 reports it called the strike inadvertent.</p><p class="sowhat">So what: a deadly hit on UN forces raises diplomatic pressure on Israel and the risk around the Golan front.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.bbc.co.uk/news/articles/c6j9mkke711no">BBC: Four UN peacekeepers killed by Israeli artillery in southern Syria</a> · <a href="https://www.france24.com/en/middle-east/20261216-israeli-says-military-inadvertently-hit-un-post-in-syria-killing-two-peacekeepers">France 24: Israeli military 'inadvertently' hit UN post in Syria</a></span></div>
+        <div class="storyline"><a href="../storylines/un-peacekeeping.html">Storyline: UN peacekeepers in conflict zones · day 1</a> · Read BBC (opened); France 24 and Al Jazeera headlines agree</div>
+        <div style="margin-top:8px"><button class="share" data-share="un-peacekeepers-killed-golan">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="scotus-carroll-review" data-cat="policy" data-area="world" data-story-id="scotus-carroll-review">
+      <summary><span class="rank">#28</span><span><h4>Supreme Court will review Trump's $83m defamation loss to E Jean Carroll</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust multi">Two or more outlets</span><span class="cat">Policy · US courts · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">The <strong>Supreme Court</strong> agreed to consider a <strong>Justice Department</strong> petition arguing US law protects federal employees, including the president, from personal liability for things done on the job, in the <strong>$83m</strong> defamation judgment writer E Jean Carroll won against Donald Trump (BBC; DW).</p><p class="sowhat">So what: the ruling will define how far presidential immunity reaches into civil cases.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.bbc.co.uk/news/articles/c52e8997z3zwo">BBC: US Supreme Court to review E Jean Carroll judgement against Trump</a> · <a href="https://www.dw.com/en/us-supreme-court-to-hear-trump-appeal-in-e-jean-carroll-case/a-80245201">DW: US Supreme Court to hear Trump appeal in E. Jean Carroll case</a></span></div>
+        <div class="storyline"><a href="../storylines/us-courts.html">Storyline: big US court cases · day 1</a> · Read BBC (opened); DW and The Hill headlines agree</div>
+        <div style="margin-top:8px"><button class="share" data-share="scotus-carroll-review">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="annas-archive-shuts" data-cat="society" data-area="world" data-story-id="annas-archive-shuts">
+      <summary><span class="rank">#29</span><span><h4>Anna's Archive, the giant pirate book library, says it is likely finished</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust official">Official source</span><span class="cat">Society · online libraries · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Anna's Archive</strong>, the largest shadow library of books and papers and a known source of AI training data, posted that 'due to what appears to be an enforcement action' it is locked out of its servers and data and that 'this will likely be the end'. Volunteers and 'a small number of companies' hold most of the data; it cannot refund donations. The post drew 2,141 points on Hacker News, the day's top story.</p><p class="sowhat">So what: a major source of book text for AI training is going dark as copyright suits against labs multiply; who holds the backups is now the question.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://annas-archive.gl/">Anna's Archive statement</a></span><span class="grp"><span class="st">OTHER</span><a href="https://news.ycombinator.com/item?id=50924202">Hacker News discussion (2,141 pts)</a></span></div>
+        <div class="storyline"><a href="../storylines/shadow-libraries.html">Storyline: pirate libraries and AI training data · day 1</a> · Read Anna's Archive's statement (opened); no enforcement agency has commented</div>
+        <div style="margin-top:8px"><button class="share" data-share="annas-archive-shuts">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="nba-las-vegas-expansion" data-cat="sports" data-area="leisure" data-story-id="nba-las-vegas-expansion">
+      <summary><span class="rank">#30</span><span><h4>NBA set to approve a $10.5bn Las Vegas expansion team next week</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust multi">Two or more outlets</span><span class="cat">Sports · NBA · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">The <strong>NBA</strong> is expected to award an expansion franchise in <strong>Las Vegas</strong> to Walmart heir Nancy Walton Laurie and her husband Bill Laurie next week (CBS Sports, citing ESPN). The total cost is <strong>$13bn</strong>: a <strong>$10.5bn</strong> expansion fee, split $350m to each of the 30 teams, plus $2.5bn for a new arena. Play would start in 2029-30; Seattle's bid goes into 2027.</p><p class="sowhat">So what: a $10.5bn fee resets franchise valuations across US sports, a growing asset class for private credit and banks' sports-finance desks.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.cbssports.com/nba/news/nba-expansion-las-vegas-walmart-nancy-walton-laurie-seattle/">CBS Sports: NBA expected to approve Las Vegas expansion team for $10.5 billion</a> · <a href="https://www.nytimes.com/athletic/7868663/2026/12/16/nba-expansion-las-vegas-vote-seattle-team/">The Athletic: NBA to vote on Las Vegas expansion team next week</a></span></div>
+        <div class="storyline"><a href="../storylines/league-expansion.html">Storyline: new teams and league expansion · day 1</a> · Read CBS Sports (opened); The Athletic headline agrees</div>
+        <div style="margin-top:8px"><button class="share" data-share="nba-las-vegas-expansion">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="medicare-glp1-bridge-cost" data-cat="health" data-area="health" data-story-id="medicare-glp1-bridge-cost">
+      <summary><span class="rank">#31</span><span><h4>Medicare's $50 obesity-drug pilot signs up 1.1 million seniors in five months</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust single">One secondary source</span><span class="cat">Health · obesity drugs · 15-16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">Medicare's <strong>$50 GLP-1 Bridge</strong> pilot for obesity drugs cost almost <strong>$900m</strong> in five months and attracted <strong>1.1 million</strong> seniors, according to STAT; data show low-income people still struggle to afford the medicines (STAT+ headline and summary; the article is paywalled).</p><p class="sowhat">So what: uptake at this scale sets the cost baseline for any wider Medicare coverage of obesity drugs, which drives drugmaker revenue forecasts and insurers' pricing.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.statnews.com/2026/12/15/medicare-50-dollar-weight-loss-drug-program-tops-1-million-enrollees/">STAT+: Medicare's obesity drug pilot cost almost $900 million in five months</a></span></div>
+        <div class="storyline"><a href="../storylines/glp1-drugs.html">Storyline: weight-loss and GLP-1 drugs · day 4</a> · STAT's page opened but the article is paywalled; only the headline and summary were read</div>
+        <div style="margin-top:8px"><button class="share" data-share="medicare-glp1-bridge-cost">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="linux-dirty-wrap-root" data-cat="security" data-area="tech" data-story-id="linux-dirty-wrap-root">
+      <summary><span class="rank">#32</span><span><h4>Linux 'Dirty Wrap' bug gives local users root on major distributions</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust single">One secondary source</span><span class="cat">Security · Linux kernel · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Dirty Wrap</strong> (<strong>CVE-2026-145930</strong>) sits in kTLS, the kernel's TLS code, and dates to December 2018. Researcher Juan Agustin Niccolini's public exploit got root on six major distribution families in default configurations, including Ubuntu, Debian, RHEL and Fedora, and he reports escaping Docker containers to the host in some conditions (The Hacker News). It needs local code execution; fixes reached all supported stable kernels this week; no in-the-wild attacks reported yet.</p><p class="sowhat">So what: shared build runners and Kubernetes nodes are the risk; patch kernels on CI and container hosts first.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html">The Hacker News: New Linux 'Dirty Wrap' exploit lets unprivileged users gain root</a></span></div>
+        <div class="storyline"><a href="../storylines/critical-patches.html">Storyline: critical patches to apply now · day 11</a> · Read The Hacker News (opened); the oss-sec post was not opened</div>
+        <div style="margin-top:8px"><button class="share" data-share="linux-dirty-wrap-root">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="randreaper-uefi-wiper-israel" data-cat="security" data-area="tech" data-story-id="randreaper-uefi-wiper-israel">
+      <summary><span class="rank">#33</span><span><h4>New RandReaper wiper erases Israeli firm's drives while posing as CHKDSK</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust multi">Two or more outlets</span><span class="cat">Security · destructive malware · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>RandReaper</strong>, a Rust-based wiper that works on UEFI and legacy BIOS machines, was deployed against an Israeli company to erase fixed and removable drives while showing what looks like a normal Windows <strong>CHKDSK</strong> scan (BleepingComputer). CyberScoop says ESET found it targeting a firm in Israel's security ecosystem and ties it to Iran-aligned actors.</p><p class="sowhat">So what: destructive malware is part of the Iran conflict's cyber front; backups that wipers cannot reach remain the main defence.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/">BleepingComputer: RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives</a> · <a href="https://cyberscoop.com/eset-randreaper-uefi-wiper-malware-israeli-firm-iran-aligned/">CyberScoop: ESET identifies new wiper malware targeting Israeli critical infrastructure</a></span></div>
+        <div class="storyline"><a href="../storylines/cyber-physical-attacks.html">Storyline: hacks that hit the physical world · day 4</a> · Read BleepingComputer (opened); CyberScoop and Dark Reading headlines</div>
+        <div style="margin-top:8px"><button class="share" data-share="randreaper-uefi-wiper-israel">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="ios-camera-permission-bypass" data-cat="security" data-area="tech" data-story-id="ios-camera-permission-bypass">
+      <summary><span class="rank">#34</span><span><h4>iOS bug let apps use the camera after users tapped Don't Allow; now fixed</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust official">Official source</span><span class="cat">Security · mobile OS · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">The write-up shows a sandboxed proof-of-concept app getting <strong>live camera frames</strong> after the user denied access, by sending the camera daemon a token belonging to Apple's <strong>Measure</strong> app. Apple fixed <strong>CVE-2026-86990</strong> on 26 Oct in iOS/iPadOS 27.2, 26.7.2 and 18.7.11, macOS 27.2 and 26.7.2 and visionOS 27.2, and awarded a bounty on 10 Dec. It drew 301 points on Hacker News.</p><p class="sowhat">So what: permission prompts are only as good as the plumbing behind them; banks' mobile-device policies should require the October updates.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/">dbg.re: CVE-2026-86990 CMCapture camera permission bypass</a></span><span class="grp"><span class="st">OTHER</span><a href="https://news.ycombinator.com/item?id=50924548">Hacker News discussion (301 pts)</a></span></div>
+        <div class="storyline"><a href="../storylines/mobile-os-security.html">Storyline: phone operating-system security · day 1</a> · Read the researcher's disclosure (opened), which cites Apple's advisories</div>
+        <div style="margin-top:8px"><button class="share" data-share="ios-camera-permission-bypass">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="ai-labs-loss-of-control-insurance" data-cat="insurance" data-area="finance" data-story-id="ai-labs-loss-of-control-insurance">
+      <summary><span class="rank">#35</span><span><h4>OpenAI policy lead floats forcing AI labs to insure against losing control of agents</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust single">One secondary source</span><span class="cat">Insurance · AI liability · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek"><strong>Dean Ball</strong>, who leads OpenAI's Strategic Futures team and helped shape the Trump administration's early AI policy, argues in an essay on OpenAI's website that making frontier labs carry <strong>insurance against losing control of their agents</strong> could achieve much of what regulators want, because insurers would price and police risk (Insurance Business). He says the views are his own.</p><p class="sowhat">So what: if loss-of-control cover becomes a policy idea, insurers and reinsurers would be asked to price frontier-AI tail risk, a market that barely exists.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://www.insurancebusinessmag.com/us/news/breaking-news/should-ai-labs-be-forced-to-buy-insurance-601377.aspx">Insurance Business: Should AI labs be forced to buy insurance?</a></span></div>
+        <div class="storyline"><a href="../storylines/ai-insurance-risk.html">Storyline: insuring AI risks · day 4</a> · Read Insurance Business (opened); Ball's essay on openai.com was not opened</div>
+        <div style="margin-top:8px"><button class="share" data-share="ai-labs-loss-of-control-insurance">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="north-korea-crypto-theft-7-4bn" data-cat="crypto" data-area="finance" data-story-id="north-korea-crypto-theft-7-4bn">
+      <summary><span class="rank">#36</span><span><h4>North Korean hackers stole a record $7.4bn of crypto in 2026, mostly from Binance</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust single">One secondary source</span><span class="cat">Crypto · theft · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <p class="dek">North Korea-linked hackers stole about <strong>$7.41bn</strong> in crypto this year through 7 Dec, more than four times 2025's $1.82bn, according to a year-end report cited by NewsBTC. October's <strong>Binance</strong> breach alone was <strong>$6.36bn</strong>, nearly 86%. US authorities froze more than $2.7bn tied to it by 12 Nov; Binance said on 14 Dec affected assets were covered and withdrawals had resumed.</p><p class="sowhat">So what: one exchange breach can now move a nation's annual take; banks with crypto exposure or stablecoin plans should treat exchange custody as a concentration risk.</p>
+        <div class="src"><span class="grp"><span class="st">AGGREGATOR</span><a href="https://www.newsbtc.com/crypto-news/north-korean-hackers-crypto-theft-2026/">NewsBTC: North Korean hackers steal record $7.4 billion worth of crypto in 2026</a></span></div>
+        <div class="storyline"><a href="../storylines/crypto-crime.html">Storyline: crypto theft and recovery · day 4</a> · Read NewsBTC's summary (opened); the underlying report is not named on the page</div>
+        <div style="margin-top:8px"><button class="share" data-share="north-korea-crypto-theft-7-4bn">Share ↗</button></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- DEVELOPING: carried stories that moved -->
+<section>
+  <div class="sec-head">Developing <small>CARRIED STORIES THAT MOVED</small></div>
+  <div class="compact">
+    <details class="row feed-item" id="allstate-ai-driven-cyberattacks" data-cat="insurance" data-area="finance" data-story-id="allstate-ai-driven-cyberattacks">
+      <summary><span class="rank">D1</span><span><h4>Allstate's CEO says AI tools attacked it 'almost continuously' for weeks</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust official">Official source</span><span class="cat">Insurance · cyberattacks · 15-16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <div class="delta-line"><span class="dl-tag">WHAT CHANGED</span> Allstate's CEO now says the company was attacked 'almost continuously' by AI tools for weeks; Athene adds a third insurer disclosure.</div><p class="dek">Allstate's public service-update page, signed by CEO <strong>Tom Wilson</strong> and dated 15 Dec, goes further than its 8-K: 'Over the last several weeks, Allstate has been <strong>attacked almost continuously by artificial intelligence tools</strong> designed to break into or disable technology systems.' Defending required 'rolling outages' of systems that support customer service; backup plans handled claims. It is still determining whether sensitive information was accessed.</p><p>Insurance Business counts five insurers hit between 18 Nov and 16 Dec: Allstate, MetLife, <strong>Athene</strong> (which says intruders probably reached personal information of a 'substantial number' of people), Principal and a Liberty Mutual vendor. All say they expect no material financial hit and filed under 8-K Item 8.01 rather than the material-incident Item 1.05.</p><p class="sowhat">So what: 'almost continuously' describes sustained automated pressure, not one break-in. Banks should plan for weeks of degraded systems, not hours, and check how the SEC's materiality clock would apply to them.</p>
+        <div class="src"><span class="grp"><span class="st">OFFICIAL</span><a href="https://www.allstate.com/serviceupdate">Allstate: Service update for customers</a></span><span class="grp"><span class="st">REPORTING</span><a href="https://www.insurancebusinessmag.com/us/news/breaking-news/allstate-blames-ai-for-its-outage-as-metlife-and-athene-report-breaches-601369.aspx">Insurance Business: Allstate blames AI for its outage as MetLife and Athene report breaches</a></span><span class="grp"><span class="st">OTHER</span><a href="https://news.ycombinator.com/item?id=50921788">Hacker News discussion (406 pts)</a></span></div>
+        <div class="storyline"><a href="../storylines/agent-orchestrated-intrusion.html">Storyline: AI tools that run cyberattacks · day 11</a> · Read Allstate's service-update page (opened) and Insurance Business (opened)</div>
+        <div style="margin-top:8px"><button class="share" data-share="allstate-ai-driven-cyberattacks">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="nemesiis-artex-80-government-sites" data-cat="security" data-area="tech" data-story-id="nemesiis-artex-80-government-sites">
+      <summary><span class="rank">D2</span><span><h4>Ransomware gangs join NemesIIS attacks as the US Justice Department is hit</h4><div class="meta"><span class="tier notable">NOTABLE</span><span class="trust multi">Two or more outlets</span><span class="cat">Security · exploited flaws · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <div class="delta-line"><span class="dl-tag">WHAT CHANGED</span> Ransomware gangs now use the bug (intrusion to encryption in 57 seconds), CISA tags it, and the US Justice Department's alert system was reportedly breached.</div><p class="dek">Ransomware groups are now exploiting <strong>NemesIIS</strong> (<strong>CVE-2026-142748</strong>) in Microsoft IIS: ThreatDown documented <strong>Weaxor</strong> actors going from first access to ransomware in <strong>57 seconds</strong>, Sophos saw a software firm encrypted within 24 hours, and <strong>CISA</strong> has tagged the bug as used by ransomware (The Record).</p><p>Forbes, citing Israeli firm Gambit Security, reports the <strong>US Justice Department's</strong> emergency notification system, hosted on AWS's government cloud, was breached and may have exposed staff phone numbers and text messages; it was taken offline. DOJ says it 'continues to assess the impact' and did not confirm data theft (Decrypt).</p><p class="sowhat">So what: the bug has moved from espionage to ransomware, which means any unpatched IIS, Exchange or SharePoint server is now a likely encryption target.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS">The Record: CISA, cyber researchers warn of ransomware gangs using NemesIIS bug</a> · <a href="https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw">Decrypt: US Justice Department hit by AI-powered hackers exploiting Microsoft flaw</a></span></div>
+        <div class="storyline"><a href="../storylines/agent-orchestrated-intrusion.html">Storyline: AI tools that run cyberattacks · day 11</a> · Read The Record and Decrypt (opened); Forbes' report not opened</div>
+        <div style="margin-top:8px"><button class="share" data-share="nemesiis-artex-80-government-sites">Share ↗</button></div>
+      </div>
+    </details>
+    <details class="row feed-item" id="avengers-doomsday-reviews" data-cat="entertainment" data-area="leisure" data-story-id="avengers-doomsday-reviews">
+      <summary><span class="rank">D3</span><span><h4>Avengers: Doomsday hits the MCU's lowest Rotten Tomatoes score at 45%</h4><div class="meta"><span class="tier monitor">MONITOR</span><span class="trust single">One secondary source</span><span class="cat">Entertainment · film · 16 Dec</span></div></span><span class="more"></span></summary>
+      <div class="detail">
+        <div class="delta-line"><span class="dl-tag">WHAT CHANGED</span> The Rotten Tomatoes score fell to 45%, now the lowest of any Marvel film.</div><p class="dek"><strong>Avengers: Doomsday</strong> fell to <strong>45%</strong> on Rotten Tomatoes on the eve of Thursday previews, the lowest of the MCU's 39 films, though the score could rise as more reviews arrive (Variety). It opens on 18 Dec.</p><p class="sowhat">So what: opening-weekend numbers will show whether bad reviews still dent a franchise this size, a test for Disney's 2027 slate.</p>
+        <div class="src"><span class="grp"><span class="st">REPORTING</span><a href="https://variety.com/2026/film/news/avengers-doomsday-mcu-lowest-rotten-tomatoes-score-1236977243/">Variety: 'Avengers: Doomsday' sinks to MCU's lowest Rotten Tomatoes score ever</a></span></div>
+        <div class="storyline"><a href="../storylines/film-franchises.html">Storyline: big film franchises · day 8</a> · Read Variety (opened)</div>
+        <div style="margin-top:8px"><button class="share" data-share="avengers-doomsday-reviews">Share ↗</button></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- PRODUCT UPDATES: what each company shipped (official changelogs) and what people are saying -->
+<section>
+  <div class="sec-head">Product Updates <small>WHAT SHIPPED · WHAT PEOPLE ARE SAYING</small></div>
+  <div class="pu">
+    <div class="pu-co"><h4>Anthropic · Claude</h4><ul><li><a href="https://support.claude.com/en/articles/12138966-release-notes">Sign in to supported plugins and apps with your Claude account (beta)</a> <span class="kind">16 Dec</span></li><li><a href="https://support.claude.com/en/articles/12138966-release-notes">Rust SDK for the Claude API in public beta</a> <span class="kind">16 Dec</span></li><li><a href="https://support.claude.com/en/articles/12138966-release-notes">OpenTelemetry for the Claude Platform generally available</a> <span class="kind">16 Dec</span></li><li><a href="https://support.claude.com/en/articles/12138966-release-notes">MCP tunnels to private-network servers GA on Claude Enterprise</a> <span class="kind">16 Dec</span></li><li><a href="https://support.claude.com/en/articles/12138966-release-notes">Claude for PowerPoint builds slides in parallel; Word lists redlines in one place</a> <span class="kind">16 Dec</span></li><li><a href="https://www.anthropic.com/news">Model Hardware Standard expands with Arm and HHMI Janelia</a> <span class="kind">16 Dec</span></li></ul><div class="say"><b>WHAT PEOPLE ARE SAYING</b><ul><li><span class="kind">Hacker News</span><a href="https://news.ycombinator.com/item?id=50927814">I don't want your goddamn Claude output (377 pts)</a> — opinion on AI-written replies</li><li><span class="kind">Hacker News</span><a href="https://news.ycombinator.com/item?id=50924467">Further theorems beyond the 41 dropped by Alpöge–Anon–Claude (125 pts)</a></li><li><span class="kind">Video</span><a href="https://www.youtube.com/watch?v=drOg1MMECHI">Extended interview: Anthropic CEO Dario Amodei (60 Minutes, 1.8m views)</a></li></ul></div></div>
+    <div class="pu-co"><h4>OpenAI · ChatGPT</h4><ul><li><a href="https://platform.openai.com/docs/changelog">Self-serve fine-tuning API shut down; existing fine-tuned models still run</a> <span class="kind">15 Dec</span></li><li><a href="https://platform.openai.com/docs/changelog">Organisation webhooks: list event types, create endpoints, send tests</a> <span class="kind">15 Dec</span></li><li><a href="https://platform.openai.com/docs/changelog">Agents API beta: a separate evaluator can check and revise agent output</a> <span class="kind">14 Dec</span></li></ul><div class="say"><b>WHAT PEOPLE ARE SAYING</b><ul><li><span class="kind">Hacker News</span><a href="https://news.ycombinator.com/item?id=50920909">Opensky, an open-source alternative to OpenAI Skydive (422 pts)</a></li><li><span class="kind">Hacker News</span><a href="https://news.ycombinator.com/item?id=50906936">ChatGPT: Chat, Work and Codex now share usage limits (157 pts)</a></li></ul></div></div>
+    <div class="pu-co"><h4>Google · Gemini</h4><ul><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Gemini Titanium cyber-defence model for vetted Fairwind Beacon partners</a> <span class="kind">16 Dec</span></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Gemini Live Duplex 1 and Gemini Live 1 in AI Studio and the Live API</a> <span class="kind">16 Dec</span></li><li><a href="https://blog.google/products-and-platforms/products/education/ai-products-controls/">Schools and parents can turn off AI Overviews, AI Mode and Lens in Search</a> <span class="kind">16 Dec</span></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/">More helpful creative agent in Google Flow (preview)</a> <span class="kind">15 Dec</span></li></ul><div class="say"><b>WHAT PEOPLE ARE SAYING</b><ul><li><span class="kind">Hacker News</span><a href="https://news.ycombinator.com/item?id=50921547">Gemini Titanium (626 pts)</a></li><li><span class="kind">Hacker News</span><a href="https://news.ycombinator.com/item?id=50925298">Gemini Live 1 and Gemini Live Duplex 1 (211 pts)</a></li></ul></div></div>
+    <div class="pu-co"><h4>Meta · Muse</h4><ul><li><a href="https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/">Muse agent on Meta AI glasses in the US (beta)</a> <span class="kind">16 Dec</span></li><li><a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/">Muse Video 2 (30-second clips with audio) and Muse Image 2, also in Meta Model API</a> <span class="kind">16 Dec</span></li><li><a href="https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/">Muse launches in India with brand connectors and UPI</a> <span class="kind">16 Dec</span></li></ul><div class="say"><b>WHAT PEOPLE ARE SAYING</b><ul><li><span class="kind">Video</span><a href="https://www.youtube.com/watch?v=zjmjdE7r5So">How much can Meta Muse do? (Unbox Therapy, 696k views)</a></li><li><span class="kind">Hacker News</span><a href="https://news.ycombinator.com/item?id=50925648">Muse Ember 1.1 (109 pts)</a></li></ul></div></div>
+    <div class="pu-co"><h4>xAI · Grok</h4><ul><li><a href="https://teslanorth.com/2026/12/16/grok-bot-tickets-phone-calls">Grok Bot buys movie, concert and sports tickets; calls now work in Canada and UK</a> <span class="kind">16 Dec</span></li><li><a href="https://teslanorth.com/2026/12/15/grok-bot-code-mode-fewer-tokens">Grok Bot code mode: routines run twice as fast with 30% fewer tokens</a> <span class="kind">15 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>Apple</h4><ul><li><a href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/">Micron deal: first US-made LPDDR5X for Apple modems from 2028 (~$8.5bn)</a> <span class="kind">16 Dec</span></li><li><a href="https://www.apple.com/newsroom/2026/12/apple-home-collection-available-starting-today/">Apple Home Collection available starting today</a> <span class="kind">16 Dec</span></li><li><a href="https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/">Mac mini final assembly begins in Houston</a> <span class="kind">16 Dec</span></li></ul><div class="say"><b>WHAT PEOPLE ARE SAYING</b><ul><li><span class="kind">Hacker News</span><a href="https://news.ycombinator.com/item?id=50924548">Tapping Don't Allow did not stop an app from accessing camera in iOS (301 pts)</a> — fixed in iOS 27.2; see the security story</li></ul></div></div>
+    <div class="pu-co"><h4>Perplexity</h4><ul><li><a href="https://www.perplexity.ai/changelog">Multiplayer Teammates, Security Teammates and GPT-6.3 Astra in Search and Computer</a> <span class="kind">16 Dec</span></li><li><a href="https://www.perplexity.ai/changelog">Time Machine API searches the web as of a past date; Code Mode in Agent API</a> <span class="kind">16 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>Cohere</h4><ul><li><a href="https://cohere.com/blog">North Code: sovereign enterprise coding-agent platform on models you choose</a> <span class="kind">17 Dec</span></li><li><a href="https://cohere.com/blog">Parse 5.1: faster enterprise document parsing in 80 languages</a> <span class="kind">16 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>GitHub</h4><ul><li><a href="https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/">Weekly scheduled AI scans of whole repositories (public preview)</a> <span class="kind">16 Dec</span></li><li><a href="https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/">Assign code scanning alerts to agentic autofix via REST API</a> <span class="kind">16 Dec</span></li><li><a href="https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/">GitHub CLI uses expiring tokens by default for new sign-ins</a> <span class="kind">16 Dec</span></li><li><a href="https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/">MCP Apps in the GitHub Copilot app (public preview)</a> <span class="kind">16 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>Vercel · v0</h4><ul><li><a href="https://vercel.com/changelog/sign-in-with-claude-is-now-available-on-vercel">Sign in to Vercel with your Claude account</a> <span class="kind">16 Dec</span></li><li><a href="https://vercel.com/changelog/vercel-sandbox-adds-managed-github-access-in-public-beta">Vercel Sandbox adds managed GitHub access (public beta)</a> <span class="kind">16 Dec</span></li><li><a href="https://vercel.com/changelog/harnessagent-v2-durable-execution">HarnessAgent v2 adds durable execution; Agent Plugins 1.1 adds portable hooks</a> <span class="kind">16 Dec</span></li><li><a href="https://vercel.com/changelog/ecdsa-p-384-is-now-the-default-for-tls-certificates-on-vercel">ECDSA P-384 now the default for TLS certificates</a> <span class="kind">16 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>Hugging Face</h4><ul><li><a href="https://huggingface.co/blog/tokenizers-v1-release">tokenizers v1.0.0: faster, more correct, runs everywhere</a> <span class="kind">16 Dec</span></li><li><a href="https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model">Nvidia Kumo-Labs tabular language prediction model brings tabular in-context learning to LLMs</a> <span class="kind">16 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>Waymo</h4><ul><li><a href="https://waymo.com/blog/">Safety hub covers 339m miles in 11 regions; 95% fewer serious-injury crashes</a> <span class="kind">16 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>Amazon · AWS</h4><ul><li><a href="https://www.aboutamazon.com/news/devices/echo-show-16-setup-features">Echo Show 16 starts shipping</a> <span class="kind">16 Dec</span></li><li><a href="https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/">Bedrock Guardrails gains new effects in AgentCore Policy authoring</a> <span class="kind">16 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>Cloudflare</h4><ul><li><a href="https://blog.cloudflare.com/oidc-workers-bindings/">OIDC bindings for Workers keep tokens out of your code</a> <span class="kind">16 Dec</span></li><li><a href="https://blog.cloudflare.com/radar-2026-year-in-review/">Radar 2026 Year in Review published</a> <span class="kind">16 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>ElevenLabs</h4><ul><li><a href="https://www.testingcatalog.com/elevenlabs-launches-elevencreative-mcp-for-chatgpt/">ElevenCreative MCP brings voices, music and sound effects into ChatGPT</a> <span class="kind">16 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>ByteDance · Doubao</h4><ul><li><a href="https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension">Seedance 2.6 video model (flagship and Flash) with better editing and extension</a> <span class="kind">16 Dec</span></li></ul></div>
+    <div class="pu-co"><h4>Tesla</h4><ul><li><a href="https://www.notateslaapp.com/software-updates/">2026 Holiday Update rolling out with FSD v15.1.x</a> <span class="kind">15-16 Dec</span></li></ul><div class="say"><b>WHAT PEOPLE ARE SAYING</b><ul><li><span class="kind">Video</span><a href="https://www.youtube.com/watch?v=B4xmeFfYbzc">Tesla FSD update 15.1.2: this is the one (Dirty Tesla)</a> — hands-on drive</li></ul></div></div>
+    <div class="pu-co"><h4>Coinbase</h4><ul><li><a href="https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714">Tokens tracking BlackRock IBIT and 10 other iShares ETFs on Base</a> <span class="kind">16 Dec</span></li></ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>AI Daily Signal</strong> · Edition 170 · 17 December 2026 (IST) · Curated by Arnav Agrawal<span data-slot="curator-links"></span> · <a href="index.html">All editions</a> · <a href="../storylines/index.html">Storylines</a><span data-slot="sister-links"></span></p>
+    <p>Thursday deep beat (hardware, energy and emerging tech): chipmaking moves to the US with TSMC's $22.6bn Texas 2nm fab and Apple's $8.5bn US-made memory deal, China's Hygon details a 288GB rival to Nvidia, about 130 planned gas plants for AI data centres could out-emit Canada, and QphoX raises €25m to network quantum computers.</p>
+    <p class="followup"><strong>Since the last edition:</strong> Allstate AI attacks — Allstate's CEO page now says it was attacked 'almost continuously' by AI tools; Athene adds a breach. Developing card. · vCenter flaw — BleepingComputer headline: CISA says ransomware gangs now exploit the VMware vCenter auth bypass (not opened). Federal patch deadline is Friday. · Embedded evaluators — A day later four states sued nine labs asking a court to require independent verification before high-risk releases; Anthropic says it will keep working with states on such laws. · NemesIIS — Ransomware gangs now exploit it and the US Justice Department was reportedly hit. Developing card. · G20 and Ukraine — The largest prisoner swap of the war reached 2,004 over two days with US envoys present (new card).</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Link copied</div>
+
+<script id="page-data" type="application/json">
+{
+ "edition": 170,
+ "date": "2026-12-17",
+ "tz": "Asia/Kolkata",
+ "format": "v3",
+ "editionType": "daily",
+ "degraded": false,
+ "degradedReason": "",
+ "sourcesOpened": 72,
+ "shareable": true,
+ "counts": {
+  "new": 36,
+  "developing": 3
+ },
+ "tiers": {
+  "critical": 3,
+  "notable": 14,
+  "monitor": 22
+ },
+ "stories": [
+  {
+   "id": "gemini-titanium-cyber-model",
+   "section": "new",
+   "rank": 1,
+   "title": "Google releases Gemini Titanium (16 Dec), a dedicated frontier cybersecurity model for vulnerability discovery, exploitation, pen-testing, patching, malware reverse engineering, SecOps and AI red teaming, available only to vetted partners through a new, tighter Fairwind Beacon tier; five outside researchers found more than 100 zero-days in critical internet systems with it in 48 hours, and Chrome's team found 140 previously unknown flaws",
+   "tier": "critical",
+   "impact": 9,
+   "delta": "new",
+   "arc": "ai-cyber-defence",
+   "arcDay": 5,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "security",
+   "tickerKey": "TITANIUM",
+   "short": "Google released Gemini Titanium, a cyber-only frontier model offered just to vetted defenders through a new Fairwind Beacon tier. Google says five outside researchers found more than 100 zero-days with it in 48 hours and Chrome's team found 140 new bugs. The figures are Google's own and not independently checked.",
+   "stat": {
+    "value": "100+",
+    "label": "zero-days found in 48 hours of testing"
+   },
+   "image": {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png",
+    "credit": "Google"
+   }
+  },
+  {
+   "id": "states-sue-frontier-labs",
+   "section": "new",
+   "rank": 2,
+   "title": "Attorneys general of Kentucky, New Hampshire, New Mexico and Rhode Island file a joint federal complaint (16 Dec, District of Rhode Island) against Anthropic, Alphabet, Meta, OpenAI, SpaceX, Alibaba, DeepSeek, Moonshot AI and Z.ai, asking the court to stop training and release of 'high-risk AI' until it is independently verified as reasonably safe, to require at least 10% of compute for safety research and to hold firms strictly liable; sworn statements by former Anthropic and OpenAI researchers allege safety rules were bent under competitive pressure",
+   "tier": "critical",
+   "impact": 9,
+   "delta": "new",
+   "arc": "ai-liability",
+   "arcDay": 6,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "policy",
+   "tickerKey": "STATES V LABS",
+   "short": "Four US state attorneys general sued nine AI labs, including OpenAI, Anthropic, Google, Meta, SpaceX and DeepSeek, asking a federal court to halt 'high-risk AI' until it is independently verified as safe, to require 10% of compute for safety and to impose strict liability. Former lab staff filed sworn statements alleging safety rules were bent.",
+   "stat": {
+    "value": "4 states",
+    "label": "suing nine AI labs in federal court"
+   }
+  },
+  {
+   "id": "google-ftc-1bn-coppa-schools",
+   "section": "new",
+   "rank": 3,
+   "title": "Google agrees to pay $1bn to settle FTC claims that it rolled out Gemini to children under 13 without parental consent, the largest penalty ever under COPPA, and says that in the coming months K-12 schools worldwide can choose a version of Search without AI Overviews, AI Mode or Lens, and parents can do the same through Family Link",
+   "tier": "critical",
+   "impact": 8,
+   "delta": "new",
+   "arc": "chatbot-child-safety",
+   "arcDay": 14,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "policy",
+   "tickerKey": "GOOGLE FTC",
+   "short": "Google will pay a record $1bn to settle FTC claims that it rolled out Gemini to under-13s without parental consent, the largest COPPA penalty ever. In the coming months schools worldwide can choose Search without AI Overviews, AI Mode or Lens, and parents can do the same through Family Link.",
+   "stat": {
+    "value": "$1bn",
+    "label": "record COPPA settlement with the FTC"
+   }
+  },
+  {
+   "id": "physical-intelligence-pi1-1-5bn",
+   "section": "new",
+   "rank": 4,
+   "title": "Robot-brain start-up Physical Intelligence raises $1.5bn led by Avenir and Lux Capital at a $20.6bn valuation (about $3.5bn raised in total) and releases π1, an 8-billion-parameter 'action-native' multimodal model built from scratch and trained on images, video, text and teleoperation data, shown cooking, unloading groceries and making wire harnesses",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "new",
+   "arc": "physical-ai",
+   "arcDay": 29,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "robotics",
+   "tickerKey": "PHYS INTEL",
+   "short": "Physical Intelligence raised $1.5bn led by Avenir and Lux Capital at a $20.6bn valuation, up from $11.5bn earlier this year, and released π1, an 8-billion-parameter robot model built from scratch that treats actions as a core input. Demos show it cooking, unloading groceries and assembling wire harnesses.",
+   "stat": {
+    "value": "$20.6bn",
+    "label": "Physical Intelligence valuation"
+   }
+  },
+  {
+   "id": "databricks-4bn-236bn",
+   "section": "new",
+   "rank": 5,
+   "title": "Databricks raises $4bn at a $236bn valuation led by TPG with T. Rowe Price, Clearlake and J.P. Morgan co-leading, four months after its last round; annualised revenue now tops $8bn after year-on-year growth above 70% in its third quarter, and it launches Unity Ontology",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "new",
+   "arc": "ai-financing",
+   "arcDay": 19,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "business",
+   "tickerKey": "DATABRICKS",
+   "short": "Databricks raised $4bn at a $236bn valuation, led by TPG with T. Rowe Price, Clearlake and J.P. Morgan co-leading, four months after its last round. Annualised revenue now tops $8bn after third-quarter growth above 70%, and it launched Unity Ontology to help AI agents understand company data.",
+   "stat": {
+    "value": "$236bn",
+    "label": "Databricks valuation after $4bn raise"
+   }
+  },
+  {
+   "id": "tsmc-texas-apple-micron-memory",
+   "section": "new",
+   "rank": 6,
+   "title": "TSMC confirms (17 Dec) a $22.6bn 2nm chip factory in Brazos County, Texas, on top of $265bn in Arizona, while Apple and Micron sign about $8.5bn of commitments for Micron's Manassas, Virginia fab to make the first US-built LPDDR5X memory, for Apple's in-house 5G modems, from 2028",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "new",
+   "arc": "ai-compute-buildout",
+   "arcDay": 36,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "hardware",
+   "tickerKey": "TSMC TEXAS",
+   "short": "TSMC confirmed a $22.6bn factory in Brazos County, Texas, for advanced 2nm chips, adding to $265bn in Arizona. Separately Apple committed about $8.5bn to buy memory from Micron's Virginia fab, the first US-made LPDDR5X, for Apple's own 5G modems from 2028.",
+   "stat": {
+    "value": "$22.6bn",
+    "label": "TSMC's new 2nm fab in Texas"
+   }
+  },
+  {
+   "id": "senate-banking-regulators-ai-cyber",
+   "section": "new",
+   "rank": 7,
+   "title": "At a Senate Banking Committee hearing (15 Dec), Comptroller Jonathan Gould, Fed Vice Chair for Supervision Michelle Bowman, FDIC Chair Travis Hill and NCUA Chair John Crews tell lawmakers Americans should not worry about the safety of their money amid AI-fuelled attacks, while saying little about specific defences",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "new",
+   "arc": "agent-orchestrated-intrusion",
+   "arcDay": 11,
+   "confidence": "Agg 1x",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "banking",
+   "tickerKey": "BANK REGULATORS",
+   "short": "The heads of the OCC, Fed supervision, FDIC and NCUA told the Senate Banking Committee that Americans should not worry about their money amid AI-fuelled cyberattacks, calling banking one of the most fortified sectors, but they said little about specific defences. Expect supervisors to ask banks for that detail next.",
+   "stat": {
+    "value": "4",
+    "label": "US bank regulators testified on AI cyber risk"
+   }
+  },
+  {
+   "id": "australia-ai-cyberattack-wave",
+   "section": "new",
+   "rank": 8,
+   "title": "At least 30 Australian companies and government agencies are hit by cyberattacks in two weeks, 14 of them between Sunday and Wednesday, including a travel insurer, a major energy company, a Victorian health service and NSW corrections, police, legal aid and vocational education; Prime Minister Anthony Albanese blames a global surge of AI-assisted hacks and calls an emergency national cabinet for next week",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "new",
+   "arc": "agent-orchestrated-intrusion",
+   "arcDay": 11,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "security",
+   "tickerKey": "AUSTRALIA",
+   "short": "At least 30 Australian companies and agencies were hacked in two weeks, 14 of them since Sunday, including a travel insurer, an energy company, a health service and NSW police and corrections. Prime Minister Albanese blamed a global surge in AI-assisted attacks and called an emergency national cabinet for next week.",
+   "stat": {
+    "value": "30+",
+    "label": "Australian organisations hacked in two weeks"
+   }
+  },
+  {
+   "id": "redis-github-actions-breach",
+   "section": "new",
+   "rank": 9,
+   "title": "Redis discloses that on 14 Dec an attacker used compromised GitHub tokens to add malicious workflows to public and internal repositories (including RediSearch, RedisJSON and RedisTimeSeries), exposing some credentials and taking 8.4 MB of backups from 26 entry-level customer databases; it disabled GitHub Actions across 208 repositories, is rotating its APT package-signing key and has found no tampered packages or container images so far",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "new",
+   "arc": "software-supply-chain",
+   "arcDay": 22,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "security",
+   "tickerKey": "REDIS",
+   "short": "Redis says attackers used stolen GitHub tokens on 14 Dec to plant malicious build workflows, expose some credentials and take 8.4 MB of backups from 26 entry-level customer databases. It disabled GitHub Actions on 208 repositories, is rotating its package-signing key and has found no tampered packages so far.",
+   "stat": {
+    "value": "26",
+    "label": "customer databases whose backups were taken"
+   },
+   "image": {
+    "url": "https://cdn.sanity.io/images/sy1jschh/production/bda4a9c6461b0d88c3f1e02386debdc8627e0725-1200x628.png?w=1200&h=630&fit=crop",
+    "credit": "Redis"
+   }
+  },
+  {
+   "id": "fortiweb-mythos-flaw-exploited",
+   "section": "new",
+   "rank": 10,
+   "title": "Attackers exploit Fortinet FortiWeb CVE-2026-142383 (CVSS 9.8), a path-traversal flaw in the management GUI patched on 9 Dec and found internally with the Claude Mythos model, to create rogue administrator accounts, steal device configurations and reach internal applications",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "new",
+   "arc": "critical-patches",
+   "arcDay": 11,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "security",
+   "tickerKey": "FORTIWEB",
+   "short": "Attackers are exploiting FortiWeb flaw CVE-2026-142383, rated 9.8, to create rogue admin accounts, steal configurations and reach internal apps. Fortinet patched it on 9 Dec after its own researcher found it with Claude Mythos. Patch, hunt for unknown admins, and rotate credentials and certificates on exposed devices.",
+   "stat": {
+    "value": "9.8",
+    "label": "CVSS score of the exploited FortiWeb flaw"
+   }
+  },
+  {
+   "id": "gemini-live-duplex-1",
+   "section": "new",
+   "rank": 11,
+   "title": "Google releases Gemini Live Duplex 1 (16 Dec), its first full-duplex model that can see, listen and talk at the same time, debuting at #1 on the Artificial Analysis Speech-to-Speech Index, and Gemini Live 1, a production voice-agent model for 70+ languages and 2,000+ voices (#3); both are in AI Studio and the Live Interactions API with 95% off cached input, and Live 1 powers Gemini Live in the app",
+   "tier": "notable",
+   "impact": 6,
+   "delta": "new",
+   "arc": "speech-native-models",
+   "arcDay": 6,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "models",
+   "tickerKey": "LIVE DUPLEX",
+   "short": "Google released Gemini Live Duplex 1, a full-duplex model that listens, watches and talks at the same time, ranked first on the Artificial Analysis speech-to-speech index, plus Gemini Live 1 for voice agents in 70+ languages. Both are in AI Studio and the Live API; Live 1 now powers Gemini Live.",
+   "stat": {
+    "value": "#1",
+    "label": "Artificial Analysis Speech-to-Speech Index"
+   },
+   "image": {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png",
+    "credit": "Google"
+   }
+  },
+  {
+   "id": "huang-more-affairs-stolen-chips",
+   "section": "new",
+   "rank": 12,
+   "title": "Nvidia CEO Jensen Huang admitted at a classified House Intelligence Committee hearing last week to sexual relations with more foreign nationals than previously acknowledged, BBC confirms after The New York Times reported it; his spokesperson says earlier testimony of no affairs with foreign nationals after January 2023 was accurate; separately California police recover more than $200m of stolen Nvidia chips",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "new",
+   "arc": "nvidia-leadership",
+   "arcDay": 32,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "hardware",
+   "tickerKey": "NVIDIA",
+   "short": "Jensen Huang told a classified House Intelligence Committee hearing about sexual relations with more foreign nationals than he had admitted, the BBC confirms; his spokesperson says earlier testimony about no affairs after January 2023 stands. Separately, California police recovered more than $200m of stolen Nvidia chips.",
+   "stat": {
+    "value": "$200m+",
+    "label": "stolen Nvidia chips recovered in California"
+   }
+  },
+  {
+   "id": "ramp-3bn-78bn",
+   "section": "new",
+   "rank": 13,
+   "title": "Corporate card and spend platform Ramp raises $3bn of new primary capital at a $78bn valuation led by Coatue, its third raise of 2026 after $750m at $44bn in June and $1.85bn at $60bn two months ago, and plans an employee tender this month",
+   "tier": "notable",
+   "impact": 6,
+   "delta": "new",
+   "arc": "fintech-valuations",
+   "arcDay": 5,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "payments",
+   "tickerKey": "RAMP",
+   "short": "Ramp is raising $3bn of new shares at a $78bn valuation led by Coatue, its third round this year after $44bn in June and $60bn two months ago. The money goes into its corporate-card and AI finance-automation platform, which competes directly with banks' commercial card businesses.",
+   "stat": {
+    "value": "$78bn",
+    "label": "Ramp valuation after $3bn raise"
+   }
+  },
+  {
+   "id": "boe-rate-decision-knife-edge",
+   "section": "new",
+   "rank": 14,
+   "title": "The Bank of England announces its rate decision at midday UK time on 17 Dec (17:30 IST); most analysts and traders expect a pre-Christmas rise from 4% to 4.25%, but steady inflation and prices outpacing wages make it a knife-edge vote",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "new",
+   "arc": "rates-path",
+   "arcDay": 17,
+   "confidence": "Agg 1x",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "markets",
+   "tickerKey": "BOE",
+   "short": "The Bank of England announces its rate decision at midday UK time today. Most analysts expect a rise from 4% to 4.25%, but steady inflation and prices outpacing wages make it a knife-edge, likely split vote. The Bank of Japan follows on Friday.",
+   "stat": {
+    "value": "4.25%",
+    "label": "expected UK Bank Rate after today"
+   }
+  },
+  {
+   "id": "record-ukraine-russia-prisoner-swap",
+   "section": "new",
+   "rank": 15,
+   "title": "Russia and Ukraine exchange 502 prisoners each on 16 Dec in Belarus, taking the two-day total to 2,004, the largest swap of the war, with US envoys Steve Witkoff and Jared Kushner present; Kushner says 3,404 will be exchanged overall and Tass says a further 700 by year-end",
+   "tier": "notable",
+   "impact": 6,
+   "delta": "new",
+   "arc": "ukraine-peace-talks",
+   "arcDay": 8,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "world",
+   "tickerKey": "UKRAINE",
+   "short": "Russia and Ukraine swapped 502 prisoners each on Wednesday in Belarus, bringing the two-day total to 2,004, the largest exchange of the war, with US envoys Witkoff and Kushner present. Kushner says 3,404 will be exchanged in all; a holiday ceasefire is due on 31 Dec.",
+   "stat": {
+    "value": "2,004",
+    "label": "prisoners exchanged over two days"
+   }
+  },
+  {
+   "id": "robinhood-national-trust-charter",
+   "section": "new",
+   "rank": 16,
+   "title": "Robinhood files this month for an OCC national trust bank charter (Robinhood National Trust Bank) to provide fiduciary crypto custody for its customers; it says current partner-bank offerings are unchanged; the OCC has received 56 de novo charter applications since 2025, approving 28 and denying two",
+   "tier": "monitor",
+   "impact": 5,
+   "delta": "new",
+   "arc": "fintech-bank-charters",
+   "arcDay": 3,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "banking",
+   "tickerKey": "ROBINHOOD"
+  },
+  {
+   "id": "openai-fine-tuning-api-shut",
+   "section": "new",
+   "rank": 17,
+   "title": "OpenAI shuts down its self-serve fine-tuning API (15 Dec): developers can no longer create jobs or see job history, but existing fine-tuned models keep working for inference until their base models retire; the same changelog adds organisation webhooks and an Agents API option for a separate evaluator to check an agent's work",
+   "tier": "monitor",
+   "impact": 5,
+   "delta": "new",
+   "arc": "builder-tools",
+   "arcDay": 12,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "products",
+   "tickerKey": "OPENAI API"
+  },
+  {
+   "id": "klarna-ftc-16m",
+   "section": "new",
+   "rank": 18,
+   "title": "Klarna pays $16m to settle FTC allegations that it did not provide promised buyer protection, excluding categories such as tickets, flights and lodging and purchases with its in-app virtual Visa card, in violation of the FTC Act and the Gramm-Leach-Bliley Act",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "bnpl-regulation",
+   "arcDay": 1,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "payments",
+   "tickerKey": "KLARNA"
+  },
+  {
+   "id": "tesla-robotaxi-round-rock-suspended",
+   "section": "new",
+   "rank": 19,
+   "title": "Tesla suspends Robotaxi service in Round Rock, Texas, two weeks after expanding there, after a Cybercab hit a highway guardrail end cap on 15 Dec, and restricts operation on some high-speed Austin-area roads",
+   "tier": "monitor",
+   "impact": 5,
+   "delta": "new",
+   "arc": "robotaxis",
+   "arcDay": 14,
+   "confidence": "Agg 1x",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "robotics",
+   "tickerKey": "TESLA"
+  },
+  {
+   "id": "waymo-339m-miles-safety",
+   "section": "new",
+   "rank": 20,
+   "title": "Waymo publishes safety data covering 339 million fully autonomous miles through September 2026 across 11 regions, adding Dallas, Houston, Miami, Nashville, Orlando and San Antonio, and says its cars were involved in 95% fewer serious-injury-or-worse crashes than human benchmarks",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "robotaxis",
+   "arcDay": 14,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "robotics",
+   "tickerKey": "WAYMO"
+  },
+  {
+   "id": "muse-glasses-video-2",
+   "section": "new",
+   "rank": 21,
+   "title": "Meta rolls out its Muse AI agent in beta on its AI glasses in the US, woken by whatever name the user gives it and sharing conversation history across devices, and launches Muse Video 2 (clips up to 30 seconds with synced audio) and Muse Image 2, also available through the Meta Model API",
+   "tier": "monitor",
+   "impact": 5,
+   "delta": "new",
+   "arc": "ai-wearables",
+   "arcDay": 4,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "products",
+   "tickerKey": "META MUSE"
+  },
+  {
+   "id": "cognition-buys-zellic",
+   "section": "new",
+   "rank": 22,
+   "title": "Cognition, maker of the Devin coding agent, acquires security firm Zellic, known for crypto audits, plus its autonomous application-security agent V12, its second cybersecurity acquisition in two months after Corridor Security; terms not disclosed",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "ai-security-consolidation",
+   "arcDay": 9,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "business",
+   "tickerKey": "COGNITION"
+  },
+  {
+   "id": "hygon-dcu-4g-specs",
+   "section": "new",
+   "rank": 23,
+   "title": "Hygon details its DCU-4G AI accelerator at HAIC 2026 in Beijing (15 Dec): multi-chiplet design with 288GB of memory, 7.2TB/s bandwidth, FP8, MXFP4 and NVFP4 support and diamond heat spreading; Sugon launches the scaleX192 supernode with 192 chips per cabinet; Tom's Hardware reports Hygon claims up to 70% of Nvidia GB300 performance",
+   "tier": "monitor",
+   "impact": 5,
+   "delta": "new",
+   "arc": "china-ai-export-controls",
+   "arcDay": 9,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "hardware",
+   "tickerKey": "HYGON"
+  },
+  {
+   "id": "qphox-25m-quantum-interconnect",
+   "section": "new",
+   "rank": 24,
+   "title": "Dutch start-up QphoX raises a €25m Series A co-led by Wind Capital and Santander Climate Fund for its quantum transducer, which converts microwave photons to optical photons so quantum processors can talk over fibre; it is already used by IBM and the US Air Force Research Laboratory",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "quantum-industry",
+   "arcDay": 10,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "emerging",
+   "tickerKey": "QPHOX"
+  },
+  {
+   "id": "ai-gas-plants-outpollute-canada",
+   "section": "new",
+   "rank": 25,
+   "title": "An Environmental Integrity Project analysis finds about 130 planned US gas plants tied to AI data centres (up 76%), led by Texas with 53, Utah 13 and Ohio 12, which at full output could emit 864 million tonnes of greenhouse gases a year, more than Canada or Germany emitted in 2024",
+   "tier": "monitor",
+   "impact": 5,
+   "delta": "new",
+   "arc": "ai-power-emissions",
+   "arcDay": 1,
+   "confidence": "Agg 1x",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "energy",
+   "tickerKey": "GAS PLANTS"
+  },
+  {
+   "id": "coral-bleaching-forecast",
+   "section": "new",
+   "rank": 26,
+   "title": "A first-of-its-kind coral reef bleaching forecast warns the world's reefs, including the Great Barrier Reef, face a mass bleaching event over the next six months with 'catastrophic' damage",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "climate-impacts",
+   "arcDay": 1,
+   "confidence": "Agg 1x",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "energy",
+   "tickerKey": "CORAL"
+  },
+  {
+   "id": "un-peacekeepers-killed-golan",
+   "section": "new",
+   "rank": 27,
+   "title": "Four Nepalese UN peacekeepers from the UN Disengagement Observer Force are killed and others wounded when Israeli artillery hits their position in the Mount Hermon area of southern Syria (16 Dec); Israel expresses 'deep regret' and says the hit was inadvertent",
+   "tier": "monitor",
+   "impact": 5,
+   "delta": "new",
+   "arc": "un-peacekeeping",
+   "arcDay": 1,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "world",
+   "tickerKey": "UNDOF"
+  },
+  {
+   "id": "scotus-carroll-review",
+   "section": "new",
+   "rank": 28,
+   "title": "The US Supreme Court agrees to review the $83m defamation judgment E Jean Carroll won against Donald Trump, on a Justice Department petition arguing federal law shields employees like the president from personal liability for acts on the job",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "us-courts",
+   "arcDay": 1,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "policy",
+   "tickerKey": "SCOTUS"
+  },
+  {
+   "id": "annas-archive-shuts",
+   "section": "new",
+   "rank": 29,
+   "title": "Pirate library Anna's Archive says it is locked out of its servers after what appears to be an enforcement action and that this will likely be its end; most of its data has been backed up by volunteers and some companies, and it is also locked out of most donations",
+   "tier": "monitor",
+   "impact": 5,
+   "delta": "new",
+   "arc": "shadow-libraries",
+   "arcDay": 1,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "society",
+   "tickerKey": "ANNA'S ARCHIVE"
+  },
+  {
+   "id": "nba-las-vegas-expansion",
+   "section": "new",
+   "rank": 30,
+   "title": "The NBA is expected to award a Las Vegas expansion team next week to Walmart heir Nancy Walton Laurie and Bill Laurie for a $10.5bn fee ($350m to each of 30 teams) plus a $2.5bn arena, to start in 2029-30; Seattle's decision will run into 2027",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "league-expansion",
+   "arcDay": 1,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "sports",
+   "tickerKey": "NBA"
+  },
+  {
+   "id": "medicare-glp1-bridge-cost",
+   "section": "new",
+   "rank": 31,
+   "title": "Medicare's $50 GLP-1 Bridge obesity-drug pilot cost almost $900m in its first five months and enrolled 1.1 million seniors, STAT reports, though data show low-income people still struggle to afford the medicines",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "glp1-drugs",
+   "arcDay": 4,
+   "confidence": "Agg 1x",
+   "verified": "snippet",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "health",
+   "tickerKey": "MEDICARE"
+  },
+  {
+   "id": "linux-dirty-wrap-root",
+   "section": "new",
+   "rank": 32,
+   "title": "A Linux kernel kTLS flaw dubbed Dirty Wrap (CVE-2026-145930), in code dating to December 2018, lets an unprivileged local user gain root on default Ubuntu, Debian, RHEL and Fedora and, in some setups, escape Docker containers; fixes are in all supported stable kernels and a public exploit is out; no attacks reported yet",
+   "tier": "monitor",
+   "impact": 5,
+   "delta": "new",
+   "arc": "critical-patches",
+   "arcDay": 11,
+   "confidence": "Agg 1x",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "security",
+   "tickerKey": "DIRTY WRAP"
+  },
+  {
+   "id": "randreaper-uefi-wiper-israel",
+   "section": "new",
+   "rank": 33,
+   "title": "ESET identifies RandReaper, a Rust-based UEFI wiper used in a destructive attack on an Israeli company that erases fixed and removable drives while posing as a Windows CHKDSK run; CyberScoop links it to Iran-aligned actors",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "cyber-physical-attacks",
+   "arcDay": 4,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "security",
+   "tickerKey": "RANDREAPER"
+  },
+  {
+   "id": "ios-camera-permission-bypass",
+   "section": "new",
+   "rank": 34,
+   "title": "A researcher publishes details of CVE-2026-86990, an Apple CoreMedia bug that let an app receive live camera frames after the user tapped Don't Allow by borrowing the Measure app's camera token; Apple fixed it on 26 October in iOS 27.2, 26.7.2 and 18.7.11 and paid a bounty on 10 December",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "mobile-os-security",
+   "arcDay": 1,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "security",
+   "tickerKey": "IOS CAMERA"
+  },
+  {
+   "id": "ai-labs-loss-of-control-insurance",
+   "section": "new",
+   "rank": 35,
+   "title": "OpenAI Strategic Futures lead Dean Ball argues in an essay on OpenAI's website (14 Dec) that frontier labs should be required to carry insurance against losing control of their AI agents, as a middle path between self-policing and FDA-style approval; Insurance Business weighs what that would mean for underwriters",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "ai-insurance-risk",
+   "arcDay": 4,
+   "confidence": "Agg 1x",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "insurance",
+   "tickerKey": "AI INSURANCE"
+  },
+  {
+   "id": "north-korea-crypto-theft-7-4bn",
+   "section": "new",
+   "rank": 36,
+   "title": "North Korea-linked hackers stole an estimated $7.41bn of crypto in 2026 through 7 December, four times 2025's $1.82bn, with October's Binance hack accounting for $6.36bn (86%), according to a year-end theft report cited by NewsBTC; US authorities froze over $2.7bn tied to the Binance theft",
+   "tier": "monitor",
+   "impact": 4,
+   "delta": "new",
+   "arc": "crypto-crime",
+   "arcDay": 4,
+   "confidence": "Agg 1x",
+   "verified": "opened",
+   "new24h": true,
+   "firstSeen": "2026-12-17",
+   "lastUpdate": "2026-12-17",
+   "category": "crypto",
+   "tickerKey": "DPRK CRYPTO"
+  },
+  {
+   "id": "allstate-ai-driven-cyberattacks",
+   "section": "developing",
+   "rank": 1,
+   "title": "Allstate's customer service-update page (CEO Tom Wilson, 15 Dec) says the insurer has been 'attacked almost continuously by artificial intelligence tools' for several weeks, forcing rolling outages; Athene separately says intruders probably reached personal data on a 'substantial number' of people, making December one of the worst months in years for attacks on US insurers",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "escalated",
+   "arc": "agent-orchestrated-intrusion",
+   "arcDay": 11,
+   "confidence": "Primary",
+   "verified": "opened",
+   "new24h": false,
+   "update": "Allstate's CEO now says the company was attacked 'almost continuously' by AI tools for weeks; Athene adds a third insurer disclosure.",
+   "firstSeen": "2026-12-16",
+   "lastUpdate": "2026-12-17",
+   "category": "insurance",
+   "tickerKey": "ALLSTATE",
+   "short": "Allstate's CEO says on its customer page that the insurer was attacked almost continuously by AI tools for several weeks, forcing rolling outages, and it is still checking whether data was taken. Athene separately reports a breach, making five US insurers hit since 18 November.",
+   "stat": {
+    "value": "5",
+    "label": "US insurers hit since 18 Nov"
+   }
+  },
+  {
+   "id": "nemesiis-artex-80-government-sites",
+   "section": "developing",
+   "rank": 2,
+   "title": "Ransomware gangs now exploit the Microsoft IIS flaw NemesIIS (CVE-2026-142748): ThreatDown saw Weaxor actors go from intrusion to ransomware in 57 seconds and CISA tags it as used in ransomware; Forbes, citing Gambit Security, reports attackers hit the US Justice Department's emergency notification system on AWS GovCloud and may have taken staff phone numbers and messages",
+   "tier": "notable",
+   "impact": 7,
+   "delta": "escalated",
+   "arc": "agent-orchestrated-intrusion",
+   "arcDay": 11,
+   "confidence": "2x src",
+   "verified": "opened",
+   "new24h": false,
+   "update": "Ransomware gangs now use the bug (intrusion to encryption in 57 seconds), CISA tags it, and the US Justice Department's alert system was reportedly breached.",
+   "firstSeen": "2026-12-10",
+   "lastUpdate": "2026-12-17",
+   "category": "security",
+   "tickerKey": "NEMESIIS",
+   "short": "Ransomware gangs now exploit the NemesIIS flaw in Microsoft IIS, with one attack going from intrusion to encryption in 57 seconds, and CISA has tagged it for ransomware use. Forbes reports the US Justice Department's emergency alert system was breached; DOJ says it is still assessing.",
+   "stat": {
+    "value": "57 sec",
+    "label": "from intrusion to ransomware"
+   }
+  },
+  {
+   "id": "avengers-doomsday-reviews",
+   "section": "developing",
+   "rank": 3,
+   "title": "Avengers: Doomsday's Rotten Tomatoes score sinks to 45% on the eve of Thursday previews, the lowest ever for a Marvel Cinematic Universe film",
+   "tier": "monitor",
+   "impact": 3,
+   "delta": "escalated",
+   "arc": "film-franchises",
+   "arcDay": 8,
+   "confidence": "Agg 1x",
+   "verified": "opened",
+   "new24h": false,
+   "update": "The Rotten Tomatoes score fell to 45%, now the lowest of any Marvel film.",
+   "firstSeen": "2026-12-16",
+   "lastUpdate": "2026-12-17",
+   "category": "entertainment",
+   "tickerKey": "AVENGERS"
+  }
+ ],
+ "deadlines": [
+  {
+   "date": "2026-12-17",
+   "label": "Lutnick hearing on Nvidia chip exports",
+   "severity": "medium"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Micron results (Oracle also reports this week)",
+   "severity": "medium"
+  },
+  {
+   "date": "2026-12-17",
+   "label": "Bank of England rate decision (noon UK, 17:30 IST); hike to 4.25% expected",
+   "severity": "high"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Bank of Japan decision; a hike to 1.5% expected",
+   "severity": "high"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "Avengers: Doomsday opens; TikTok fan clips on Disney+ Verts",
+   "severity": "low"
+  },
+  {
+   "date": "2026-12-18",
+   "label": "CISA deadline: US agencies must patch vCenter CVE-2026-123903",
+   "severity": "medium"
+  },
+  {
+   "date": "2026-12-21",
+   "label": "Anthropic joins the Nasdaq 100; CoreWeave leaves",
+   "severity": "medium"
+  },
+  {
+   "date": "2026-12-22",
+   "label": "Pennsylvania and Georgia health-exchange deadlines (extended)",
+   "severity": "low"
+  },
+  {
+   "date": "2026-12-23",
+   "label": "Spain's new Cortes convenes; PP-Vox programme deal targeted",
+   "severity": "low"
+  },
+  {
+   "date": "2026-12-24",
+   "label": "Taiwan stablecoin reserve draft: comments close",
+   "severity": "low"
+  },
+  {
+   "date": "2026-12-26",
+   "label": "Emperador's threatened Nestlé data release",
+   "severity": "low"
+  },
+  {
+   "date": "2026-12-29",
+   "label": "China export licences required for legged robots, joints and software",
+   "severity": "medium"
+  },
+  {
+   "date": "2026-12-31",
+   "label": "Ukraine-Russia New Year ceasefire due to start",
+   "severity": "medium"
+  },
+  {
+   "date": "2026-12-31",
+   "label": "Illinois health-exchange deadline (extended)",
+   "severity": "low"
+  },
+  {
+   "date": "2027-01-01",
+   "label": "CNSA 2.0: new US national-security purchases must be quantum-safe",
+   "severity": "medium"
+  },
+  {
+   "date": "2027-01-02",
+   "label": "Cloudflare switches off 1.1.1.1 in Belgium",
+   "severity": "low"
+  },
+  {
+   "date": "2027-01-09",
+   "label": "Google's AI Ultra coding-agent pilot ends",
+   "severity": "low"
+  },
+  {
+   "date": "2027-01-10",
+   "label": "US agencies' internet-facing system inventories due under NSPM-19",
+   "severity": "medium"
+  },
+  {
+   "date": "2027-01-11",
+   "label": "Anthropic and Amodei must answer the publishers' amended complaint",
+   "severity": "low"
+  },
+  {
+   "date": "2027-01-18",
+   "label": "GENIUS Act takes effect; OCC licence applications now open",
+   "severity": "medium"
+  },
+  {
+   "date": "2027-01-19",
+   "label": "Coinbase's deadline to quantum-harden cold-storage bitcoin",
+   "severity": "low"
+  },
+  {
+   "date": "2027-02-04",
+   "label": "Commerzbank meeting on UniCredit's board overhaul (Italian press)",
+   "severity": "low"
+  },
+  {
+   "date": "2027-02-28",
+   "label": "FDA decision on Vertex's povetacicept (IgA nephropathy)",
+   "severity": "low"
+  },
+  {
+   "date": "2027-02-28",
+   "label": "npm ends direct publishing with bypass-2FA tokens",
+   "severity": "medium"
+  },
+  {
+   "date": "2027-03-15",
+   "label": "Chrome stops trusting P-256 CA certificates",
+   "severity": "high"
+  },
+  {
+   "date": "2027-03-19",
+   "label": "US government funding runs out again",
+   "severity": "high"
+  },
+  {
+   "date": "2027-04-01",
+   "label": "RBI's new business-correspondent outlet rules take effect",
+   "severity": "low"
+  },
+  {
+   "date": "2027-05-26",
+   "label": "UK under-16 social media ban starts",
+   "severity": "low"
+  },
+  {
+   "date": "2028-01-01",
+   "label": "US Basel III final capital rules take effect",
+   "severity": "medium"
+  }
+ ]
+}
+</script>
+
+<script>
+(function(){
+  var state = JSON.parse(document.getElementById('page-data').textContent);
+  var TODAY = state.date;
+  var $ = function(id){ return document.getElementById(id); };
+  // ticker: a steady reading speed (about 88 pixels a second) however long today's ticker is; tap to pause
+  (function(){
+    var tk = document.querySelector('.ticker'), inner = tk && tk.querySelector('.ticker-inner');
+    if (!inner) return;
+    var setSpeed = function(){ inner.style.animationDuration = Math.max(20, Math.round(inner.scrollWidth / 88)) + 's'; };
+    setSpeed(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(setSpeed);
+    tk.addEventListener('click', function(){ tk.classList.toggle('paused'); });
+  })();
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var dayMs = 86400000;
+  var toDate = function(s){ var p = s.split('-'); return Date.UTC(+p[0], +p[1]-1, +p[2]); };
+  var newStories = state.stories.filter(function(s){ return s.section === 'new'; });
+  var n24 = newStories.filter(function(s){ return s.new24h; }).length;
+
+  // ── degraded banner ──
+  if(state.degraded){
+    $('degraded').classList.add('on');
+    $('degraded-text').textContent = state.degradedReason || 'Source pages could not be opened for this edition.';
+  }
+
+  // ── status line ──
+  var catchup = state.editionType === 'catch-up';
+  var bits = [
+    newStories.length + (newStories.length === 1 ? ' story' : ' stories'),
+    n24 === 0 ? 'none in the last 24 hours' : n24 + ' in the last 24 hours',
+    (state.sourcesOpened || 0) + ((state.sourcesOpened === 1) ? ' source opened' : ' sources opened')
+  ];
+  $('status').innerHTML = '<span class="etype' + (catchup ? ' catchup' : '') + '">' + (catchup ? 'Catch-up edition' : 'Daily edition') + '</span>' +
+    (catchup ? 'Quiet day: ' : '') + '<b>' + bits.join(', ') + '</b>';
+  $('new-head').textContent = newStories.length + ' NEW SINCE LAST EDITION · ' + n24 + ' IN THE LAST 24H';
+
+  // ── NEW / NEW.24H badges from state ──
+  state.stories.forEach(function(s){
+    document.querySelectorAll('[data-story-id="'+s.id+'"]').forEach(function(el){
+      var slot = el.querySelector('h4') || el.querySelector('h2');
+      if(!slot) return;
+      var frag = document.createDocumentFragment();
+      if(s.new24h){ var b = document.createElement('span'); b.className = 'badge b-24h'; b.textContent = 'NEW IN 24H'; frag.appendChild(b); }
+      var map = {escalated:['b-esc','▲ ESCALATED'], deescalated:['b-deesc','▼ EASED']};
+      if(map[s.delta]){ var d = document.createElement('span'); d.className = 'badge ' + map[s.delta][0]; d.textContent = map[s.delta][1]; frag.appendChild(d); }
+      slot.insertBefore(frag, slot.firstChild);
+    });
+  });
+
+  // ── deadline timeline with days-left counters ──
+  var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var tl = $('timeline');
+  state.deadlines.slice().sort(function(a,b){ return a.date < b.date ? -1 : 1; }).forEach(function(d){
+    var left = Math.round((toDate(d.date) - toDate(TODAY)) / dayMs);
+    if(left < 0) return;
+    var p = d.date.split('-');
+    var el = document.createElement('div');
+    el.className = 'tl-item sev-' + d.severity;
+    el.innerHTML = '<div class="when">' + (+p[2]) + ' ' + M[+p[1]-1] + '</div><div class="left">' +
+      (left === 0 ? 'TODAY' : left === 1 ? 'TOMORROW' : 'IN ' + left + ' DAYS') + '</div><div class="l">' + esc(d.label) + '</div>';
+    tl.appendChild(el);
+  });
+
+  // ── area and category tabs (filter every feed item) ──
+  // Row 1: ALL + areas (data-area). Row 2: categories (data-cat), showing only the chosen area's.
+  var catTabs = document.querySelectorAll('.tab.cat');
+  function showCats(area){ catTabs.forEach(function(t){ t.style.display = (!area || t.getAttribute('data-area') === area) ? '' : 'none'; }); }
+  document.querySelectorAll('.tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var cat = tab.getAttribute('data-cat'), area = tab.classList.contains('area') ? tab.getAttribute('data-area') : null;
+      if (!tab.classList.contains('cat')) {
+        document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+        showCats(area);
+      } else {
+        catTabs.forEach(function(t){ t.classList.remove('active'); });
+      }
+      tab.classList.add('active');
+      document.querySelectorAll('.feed-item').forEach(function(c){
+        var show = cat === 'all' ? true : area ? c.getAttribute('data-area') === area : c.getAttribute('data-cat') === cat;
+        c.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // ── share buttons: native share sheet, else copy the link ──
+  document.querySelectorAll('[data-share]').forEach(function(b){
+    b.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var id = b.getAttribute('data-share');
+      var el = $(id), h = el && el.querySelector('h4');
+      var url = location.href.split('#')[0] + '#' + id;
+      var title = h ? h.textContent.replace(/^NEW IN 24H/, '').trim() : document.title;
+      if(navigator.share){ navigator.share({title: title, text: title + ' — AI Daily Signal', url: url}).catch(function(){}); return; }
+      var done = function(){ var t = $('toast'); t.style.display = 'block'; setTimeout(function(){ t.style.display = 'none'; }, 1600); };
+      if(navigator.clipboard){ navigator.clipboard.writeText(url).then(done, done); } else { prompt('Copy this link', url); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
